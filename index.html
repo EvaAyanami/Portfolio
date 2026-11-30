@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portfolio BTS SIO</title>
+  <meta name="description" content="Portfolio BTS SIO — projets, veille technologique et contact" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="nav">
+    <a href="#accueil" class="nav__logo"><span class="dot"></span><span id="logo"></span></a>
+    <nav class="nav__links" id="navLinks">
+      <a href="#accueil">Accueil</a>
+      <a href="#projets">Projets</a>
+      <a href="#veille">Veille</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" aria-label="Changer de thème">◐</button>
+  </header>
+
+  <main>
+    <!-- ACCUEIL -->
+    <section id="accueil" class="hero">
+      <div class="hero__text">
+        <p class="label">00 / ACCUEIL</p>
+        <h1 class="hero__name"><span id="nom"></span></h1>
+        <p class="hero__role"><span id="formation"></span> · option <strong id="option"></strong></p>
+        <p class="hero__pitch" id="accroche"></p>
+        <div class="hero__meta mono" id="meta"></div>
+        <div class="hero__actions" id="heroActions"></div>
+      </div>
+      <div class="hero__visual" aria-hidden="true">
+        <div class="ring ring--1"></div>
+        <div class="ring ring--2"></div>
+        <div class="core"></div>
+        <span class="hero__kanji">零</span>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <p class="label">01 / COMPÉTENCES</p>
+      <div id="competences" class="skills"></div>
+    </section>
+
+    <!-- PROJETS -->
+    <section id="projets" class="section">
+      <p class="label">02 / PROJETS</p>
+      <h2>Réalisations</h2>
+      <div class="filters" id="filters"></div>
+      <div id="projetsGrid" class="grid"></div>
+    </section>
+
+    <!-- VEILLE -->
+    <section id="veille" class="section">
+      <p class="label">03 / VEILLE TECHNOLOGIQUE</p>
+      <h2 id="veilleSujet"></h2>
+      <div class="veille">
+        <div>
+          <p id="veilleDesc" class="lead"></p>
+          <h3>Outils de veille</h3>
+          <ul id="veilleOutils" class="chips"></ul>
+        </div>
+        <ol id="veilleArticles" class="feed"></ol>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section contact">
+      <p class="label">04 / CONTACT</p>
+      <h2>Me contacter</h2>
+      <p class="lead">Stage, alternance ou simple question : n'hésite pas.</p>
+      <a id="contactMail" class="btn btn--primary"></a>
+      <div id="socials" class="socials"></div>
+    </section>
+  </main>
+
+  <footer class="footer mono" id="footer"></footer>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
