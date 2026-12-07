@@ -55,11 +55,12 @@
   <!-- Les boutons apparaissent dès que le PDF existe dans docs/ -->
   <h2 class="docs-title">Mes documents</h2>
   <div class="docs">
-    <article class="doc" data-pdf="docs/cv.pdf">
+    <article class="doc" id="cv" data-pdf="docs/cv.pdf">
       <h3>CV</h3>
       <p>Mon parcours, mes compétences et mes expériences</p>
       <div class="doc-actions" hidden>
-        <a class="btn" href="docs/cv.pdf" target="_blank" rel="noopener">Ouvrir le CV</a>
+        <button class="btn" id="cvBtn" aria-expanded="false" aria-controls="cvViewer">Afficher le CV</button>
+        <a class="link" href="docs/cv.pdf" target="_blank" rel="noopener">Plein écran</a>
         <a class="link" href="docs/cv.pdf" download="CV-Alexandre-Rigaud.pdf">Télécharger</a>
       </div>
       <span class="doc-wait">PDF à venir</span>
@@ -74,6 +75,10 @@
       </div>
       <span class="doc-wait">PDF à venir</span>
     </article>
+  </div>
+
+  <div class="pdf-viewer" id="cvViewer" hidden>
+    <iframe title="CV d'Alexandre Rigaud (PDF)" data-src="docs/cv.pdf#toolbar=0&amp;navpanes=0&amp;view=FitH"></iframe>
   </div>
 
   <div class="rows">
