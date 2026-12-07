@@ -16,6 +16,7 @@ Site statique publié sur GitHub Pages : https://evaayanami.github.io/Portfolio/
 | `css/style.css` | Styles communs à toutes les pages |
 | `js/theme.js`, `js/main.js` | Mode sombre, menu, encarts PDF |
 | `ico/` | Icônes |
+| `docs/cv.html`, `docs/cv-photo.jpg` | Source du CV : à modifier puis imprimer en PDF vers `docs/cv.pdf` (A4, sans marges, arrière-plans activés) |
 | `docs/` | Déposer `cv.pdf` et `lettre-motivation.pdf`, les boutons de la page Profil s'activent alors tout seuls |
 
 Le menu est répété dans chaque page : pour ajouter ou renommer une page, le modifier dans tous les fichiers HTML.

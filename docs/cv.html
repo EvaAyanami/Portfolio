@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>CV — Alexandre Rigaud</title>
+<!-- Source de cv.pdf : modifier ici, puis imprimer en PDF (A4, sans marges, avec les arrière-plans) -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+@page {size:A4; margin:0}
+
+:root {
+  --fond:#0e1117;
+  --trait:#2b2f38;
+  --texte:#eef0f5;
+  --texte-2:#b0b6c4;
+  --texte-3:#8b93a6;
+  --rouge:#ff7380;
+}
+
+* {margin:0; padding:0; box-sizing:border-box}
+
+html {
+  background:var(--fond);
+  -webkit-print-color-adjust:exact;
+  print-color-adjust:exact;
+}
+
+body {
+  width:210mm;
+  height:297mm;
+  margin:0 auto;
+  padding:12mm 14mm 10mm;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  overflow:hidden;
+  background:var(--fond);
+  color:var(--texte-2);
+  font:400 8.8pt/1.42 "IBM Plex Sans",sans-serif;
+  font-kerning:none;
+}
+
+a {color:inherit; text-decoration:none}
+
+header {
+  display:grid;
+  grid-template-columns:30mm 1fr auto;
+  gap:8mm;
+  align-items:center;
+}
+
+header img {
+  display:block;
+  width:30mm;
+  height:33mm;
+  object-fit:cover;
+  border-radius:3mm;
+}
+
+h1 {
+  font-size:27pt;
+  font-weight:500;
+  line-height:1.1;
+  letter-spacing:-.02em;
+  color:var(--texte);
+}
+
+.role {margin-top:2mm; font-size:12pt; color:var(--rouge)}
+
+.contact {
+  list-style:none;
+  font-size:8.8pt;
+  line-height:1.75;
+}
+
+section {
+  display:grid;
+  grid-template-columns:36mm 1fr;
+  gap:6mm;
+  padding-top:3.6mm;
+  border-top:1px solid var(--trait);
+}
+
+h2 {font-size:11pt; font-weight:500; line-height:1.35; color:var(--texte)}
+h3 {font-size:9.4pt; font-weight:500; color:var(--texte)}
+
+.item + .item {margin-top:2mm}
+.head {display:flex; justify-content:space-between; gap:6mm; align-items:baseline}
+.mono {font-family:"IBM Plex Mono",monospace; font-size:8pt; color:var(--texte-3); white-space:nowrap}
+
+.item ul {padding-left:4mm}
+.item li::marker {color:var(--rouge)}
+
+dl {display:grid; grid-template-columns:25mm 1fr; gap:.8mm 3mm}
+dt {font-weight:500; color:var(--texte)}
+</style>
+</head>
+<body>
+
+<header>
+  <img src="cv-photo.jpg" alt="Portrait d'Alexandre Rigaud">
+  <div>
+    <h1>Alexandre<br>Rigaud</h1>
+    <p class="role">Étudiant en BTS SIO, systèmes et réseaux</p>
+  </div>
+  <ul class="contact">
+    <li><a href="mailto:alexandre.rigaudg@gmail.com">alexandre.rigaudg@gmail.com</a></li>
+    <!--TEL-->
+    <li>Brive-la-Gaillarde (19100)</li>
+    <li>Permis de conduire</li>
+    <li><a href="https://evaayanami.github.io/Portfolio/">evaayanami.github.io/Portfolio</a></li>
+    <li><a href="https://github.com/EvaAyanami">github.com/EvaAyanami</a></li>
+    <li><a href="https://www.linkedin.com/in/alexandre-rigaud-523739261/">LinkedIn</a></li>
+  </ul>
+</header>
+
+<section>
+  <h2>Profil</h2>
+  <p>
+    J'installe des réseaux, des serveurs de stockage et des machines virtuelles, chez moi comme pour une entreprise.
+    Utilisateur quotidien de Linux, je développe aussi mes propres outils. Après une première expérience en BUT GEII,
+    je me spécialise en informatique avec le BTS SIO.
+  </p>
+</section>
+
+<section>
+  <h2>Formation</h2>
+  <div>
+    <div class="item">
+      <div class="head"><h3>BTS SIO</h3><span class="mono">En cours</span></div>
+      <p>Services informatiques aux organisations.</p>
+    </div>
+    <div class="item">
+      <div class="head"><h3>Bac STI2D, spécialité SIN, mention Bien</h3><span class="mono">2024 – 2026</span></div>
+      <p>Systèmes d'information et numérique, lycée Georges Cabanis, Brive-la-Gaillarde.</p>
+    </div>
+    <div class="item">
+      <div class="head"><h3>Certifications PIX et PSC1</h3><span class="mono">2023</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Compétences</h2>
+  <dl>
+    <dt>Réseaux</dt><dd>Installation et diagnostic, postes, imprimantes, serveurs, Wi-Fi</dd>
+    <dt>Virtualisation</dt><dd>Machines virtuelles VMware, installation de systèmes</dd>
+    <dt>Serveurs</dt><dd>TrueNAS, sauvegarde, droits d'accès par utilisateur, Jellyfin, serveurs de jeux</dd>
+    <dt>Systèmes</dt><dd>Linux (Arch, CachyOS, Debian), Windows, macOS, ligne de commande</dd>
+    <dt>Développement</dt><dd>Rust, Python, C++, Java, HTML, CSS, JavaScript, Git</dd>
+    <dt>Matériel</dt><dd>Assemblage de PC et serveurs, diagnostic de pannes, Arduino</dd>
+  </dl>
+</section>
+
+<section>
+  <h2>Réalisations systèmes et réseaux</h2>
+  <div>
+    <div class="item">
+      <div class="head"><h3>Menuiserie Picon, Objats</h3></div>
+      <ul>
+        <li>Montage et mise en service du serveur de sauvegarde de l'entreprise</li>
+        <li>Droits d'accès personnalisés selon le statut de chaque employé</li>
+        <li>Diagnostic et réparation du réseau</li>
+        <li>Remise à niveau d'ordinateurs pilotant des centres d'usinage</li>
+      </ul>
+    </div>
+    <div class="item">
+      <div class="head"><h3>Dépannage informatique bénévole</h3><span class="mono">2022 – 2025</span></div>
+      <ul>
+        <li>Installation de réseaux, de stockage partagé et de services cloud</li>
+        <li>Diagnostic de PC, Mac, smartphones et serveurs de stockage</li>
+        <li>Assemblage de PC et installation du système selon les besoins</li>
+      </ul>
+    </div>
+    <div class="item">
+      <div class="head"><h3>Infrastructure personnelle</h3></div>
+      <p>Serveurs AMD EPYC et Xeon, stockage TrueNAS, modèles d'IA exécutés en local sur GPU.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Projets</h2>
+  <div>
+    <div class="item">
+      <div class="head"><h3><a href="https://github.com/EvaAyanami/SunFlowerOS">Sunflower OS</a></h3><span class="mono">Python, Qt 6, Shell</span></div>
+      <p>Distribution Linux basée sur CachyOS et KDE Plasma 6, en pré-alpha.</p>
+    </div>
+    <div class="item">
+      <div class="head"><h3><a href="https://github.com/EvaAyanami/ElectrARCH">ElectrARCH</a></h3><span class="mono">Rust, SQLite</span></div>
+      <p>Logiciel de plans d'habitation et de conception électrique, en développement.</p>
+    </div>
+    <div class="item">
+      <div class="head"><h3><a href="https://evaayanami.github.io/Portfolio/">Portfolio BTS SIO</a></h3><span class="mono">HTML, CSS, JavaScript, Git</span></div>
+      <p>Site versionné avec Git et publié automatiquement sur GitHub Pages.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Veille technologique</h2>
+  <p>
+    <a href="https://evaayanami.github.io/Portfolio/veille.html">Les systèmes d'exploitation alternatifs à Windows :
+    LiberNT, CachyOS et la montée de Linux en Europe.</a>
+  </p>
+</section>
+
+<section>
+  <h2>Stages</h2>
+  <div>
+    <div class="item">
+      <div class="head"><h3>Menuiserie Picon</h3><span class="mono">Décembre 2025</span></div>
+      <p>Formation aux centres d'usinage bois et aluminium.</p>
+    </div>
+    <div class="item">
+      <div class="head"><h3>Brive Froid Climatisation</h3><span class="mono">Juin 2024</span></div>
+      <p>Maintenance et mise en service de climatisations et pompes à chaleur chez les clients.</p>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

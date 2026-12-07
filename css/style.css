@@ -183,6 +183,7 @@ h1 {
 }
 
 .btn:hover {background:var(--texte-2)}
+.hero-btn {margin-top:28px}
 
 .dump {
   padding:24px;
@@ -376,6 +377,21 @@ h1 {
   font-size:14px;
   line-height:44px;
   color:var(--texte-3);
+}
+
+.pdf-viewer {
+  max-width:900px;
+  margin-top:24px;
+  scroll-margin-top:24px;
+}
+
+.pdf-viewer iframe {
+  display:block;
+  width:100%;
+  height:min(1270px,90vh);
+  border:1px solid var(--trait);
+  border-radius:12px;
+  background:#0e1117;
 }
 
 /* BOUTON DE THÈME */
