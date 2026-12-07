@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Veille sur les systèmes d'exploitation : LiberNT, CachyOS et Linux en Europe">
+<meta name="description" content="Veille sur la souveraineté numérique : cloud de confiance, Linux dans les administrations et réponse européenne">
 <meta name="theme-color" content="#f5f7fa">
 <title>Veille — Alexandre Rigaud</title>
 <script src="js/theme.js"></script>
@@ -46,65 +46,57 @@
 
 <main>
 <div class="page">
-  <h1>Veille technologique</h1>
+  <h1>Veille technologique : la souveraineté numérique</h1>
   <p class="lead">
-    Les systèmes d'exploitation alternatifs à Windows : LiberNT, CachyOS et la montée de Linux en Europe.
+    Comment la France et l'Europe peuvent-elles garder la maîtrise de leurs données, de leurs serveurs et de leurs logiciels ?
   </p>
 
-  <section class="topic" id="libernt">
-    <h2>LiberNT, un système NT libre</h2>
+  <section class="topic" id="dependance">
+    <h2>Le problème : dépendre du droit d'un autre pays</h2>
     <p>
-      LiberNT est un système d'exploitation libre dérivé de ReactOS. Ce n'est ni Windows ni une distribution Linux : il reprend
-      l'architecture de Windows NT et vise la compatibilité avec Windows 11. Le projet est encore expérimental.
+      Héberger des données en France ne suffit pas à les protéger. Le Cloud Act, une loi américaine de 2018, permet aux autorités
+      des États-Unis de demander à une entreprise soumise à leur droit des données stockées à l'étranger.
     </p>
     <div class="rows">
       <article class="row">
-        <p class="source">Phoronix, en anglais<time datetime="2026-11-19">19 novembre 2026</time></p>
+        <p class="source">Sénat, compte rendu officiel<time datetime="2025-06-10">10 juin 2025</time></p>
         <div>
-          <h3><a class="link" href="https://www.phoronix.com/news/LiberNT" hreflang="en" target="_blank" rel="noopener">LiberNT: An AI-Fueled Fork Of ReactOS Focused On Windows 11 Compatibility</a></h3>
-          <p>Présentation du projet : plateformes 64 bits visées (amd64, arm64 et riscv64), réutilisation de code de Wine et recours assumé à l'IA pour accélérer le développement.</p>
-        </div>
-      </article>
-      <article class="row">
-        <p class="source">IT-Connect, en anglais<time datetime="2026-11-07">7 novembre 2026</time></p>
-        <div>
-          <h3><a class="link" href="https://www.it-connect.tech/libernt-an-open-source-nt-based-os-thats-neither-windows-nor-linux/" hreflang="en" target="_blank" rel="noopener">LiberNT: An Open-Source NT-Based OS That's Neither Windows nor Linux</a></h3>
-          <p>Test en machine virtuelle. L'article décrit la prise en charge du NVMe et de l'USB 3.0 et l'exécution de programmes Linux sans noyau Linux, mais juge le système loin d'un usage en production.</p>
+          <h3><a class="link" href="https://www.senat.fr/compte-rendu-commissions/20250609/ce_commande_publique.html" target="_blank" rel="noopener">Audition de Microsoft France par la commission d'enquête sur la commande publique</a></h3>
+          <p>Sous serment, le directeur juridique de Microsoft France répond qu'il ne peut pas garantir que des données de citoyens français ne seront jamais transmises aux autorités américaines sans l'accord de la France. Il précise que le cas ne s'est jamais produit.</p>
         </div>
       </article>
     </div>
   </section>
 
-  <section class="topic" id="cachyos">
-    <h2>CachyOS, Arch Linux orienté performances</h2>
+  <section class="topic" id="cloud">
+    <h2>Le cloud de confiance</h2>
     <p>
-      CachyOS est une distribution basée sur Arch Linux. Ses paquets sont compilés pour les processeurs récents
-      (x86-64-v3, x86-64-v4 et Zen 4) et son noyau est optimisé. C'est aussi la base de mon projet
-      <a class="link" href="projets-personnels.html">Sunflower OS</a>.
+      SecNumCloud est la qualification de l'ANSSI pour les hébergeurs cloud. Sa version 3.2 exige notamment une protection contre
+      les lois extra-européennes. En 2026, elle passe de la recommandation à l'obligation pour les données les plus sensibles de l'État.
     </p>
     <div class="rows">
       <article class="row">
-        <p class="source">CachyOS, en anglais<time datetime="2026-11-22">22 novembre 2026</time></p>
+        <p class="source">Clubic<time datetime="2026-08-27">27 août 2026</time></p>
         <div>
-          <h3><a class="link" href="https://cachyos.org/blog/2611-november-release/" hreflang="en" target="_blank" rel="noopener">CachyOS November 2026 Release</a></h3>
-          <p>Annonce officielle de la sixième version de l'année : Linux 7.3.5, noyau dédié à Easy Anti-Cheat, installateur de paquets 2.0 et image pour WSL.</p>
+          <h3><a class="link" href="https://www.clubic.com/actualite-626899-la-norme-de-securite-secnumcloud-3-2-devient-obligatoire-pour-les-donnees-les-plus-sensibles-de-l-etat.html" target="_blank" rel="noopener">La norme de sécurité SecNumCloud 3.2 devient obligatoire pour les données les plus sensibles de l'État</a></h3>
+          <p>L'arrêté du 12 août 2026 applique l'article 31 de la loi SREN. Il concerne les données particulièrement sensibles que l'État confie à un cloud privé, pas toutes les données publiques.</p>
         </div>
       </article>
       <article class="row">
-        <p class="source">Linuxiac, en anglais<time datetime="2026-11">Novembre 2026</time></p>
+        <p class="source">Banque des Territoires<time datetime="2026-04-24">24 avril 2026</time></p>
         <div>
-          <h3><a class="link" href="https://linuxiac.com/cachyos-november-2026-release-adds-easy-anti-cheat-support/" hreflang="en" target="_blank" rel="noopener">CachyOS November 2026 Release Adds Easy Anti-Cheat Support, Recovery Tool</a></h3>
-          <p>Détaille l'outil de récupération, qui restaure un instantané Btrfs sans clé USB, et rappelle que le nouveau noyau ne garantit pas la compatibilité avec tous les jeux protégés par Easy Anti-Cheat.</p>
+          <h3><a class="link" href="https://www.banquedesterritoires.fr/la-plateforme-des-donnees-de-sante-choisi-son-hebergement-souverain" target="_blank" rel="noopener">La Plateforme des données de santé a choisi son hébergement souverain</a></h3>
+          <p>L'ancien Health Data Hub quitte Microsoft Azure pour le français Scaleway. Mise en service prévue entre fin 2026 et début 2027. Au moment du choix, Scaleway visait la qualification SecNumCloud sans l'avoir encore obtenue.</p>
         </div>
       </article>
     </div>
   </section>
 
-  <section class="topic" id="linux-europe">
-    <h2>La montée de Linux en Europe</h2>
+  <section class="topic" id="logiciels">
+    <h2>Linux et les logiciels maîtrisés par les administrations</h2>
     <p>
-      Des administrations européennes passent à Linux pour réduire leur dépendance aux éditeurs extra-européens.
-      Côté usage, la part de Linux sur les ordinateurs en Europe progresse sur un an, avec de fortes variations d'un mois à l'autre.
+      La souveraineté se joue aussi sur le poste de travail. Des administrations remplacent Windows, Teams ou Zoom par des outils
+      libres ou développés par l'État, dont elles peuvent contrôler le code et l'hébergement.
     </p>
     <div class="rows">
       <article class="row">
@@ -122,10 +114,10 @@
         </div>
       </article>
       <article class="row">
-        <p class="source">StatCounter, statistiques<time datetime="2026-11">Novembre 2026</time></p>
+        <p class="source">Le Monde informatique<time datetime="2026-01-26">26 janvier 2026</time></p>
         <div>
-          <h3><a class="link" href="https://gs.statcounter.com/os-market-share/desktop/europe" hreflang="en" target="_blank" rel="noopener">Desktop Operating System Market Share Europe</a></h3>
-          <p>Linux passe d'environ 4,0 % en novembre 2025 à 5,4 % en novembre 2026. StatCounter mesure des pages vues et non des ordinateurs : c'est une tendance, pas un nombre exact d'utilisateurs.</p>
+          <h3><a class="link" href="https://www.lemondeinformatique.fr/applications-developpement/2026-01-26-l-etat-generalise-visio-dans-tous-ses-services" target="_blank" rel="noopener">L'État généralise Visio dans tous ses services</a></h3>
+          <p>Visio, l'outil de visioconférence de la DINUM, doit être généralisé d'ici 2027 pour remplacer les solutions extra-européennes. Il est hébergé en France chez Outscale, qualifié SecNumCloud.</p>
         </div>
       </article>
       <article class="row">
@@ -135,7 +127,41 @@
           <p>Analyse de la communauté francophone du logiciel libre, qui évoque environ 250 postes concernés à la DINUM.</p>
         </div>
       </article>
+      <article class="row">
+        <p class="source">StatCounter, statistiques<time datetime="2026-11">Novembre 2026</time></p>
+        <div>
+          <h3><a class="link" href="https://gs.statcounter.com/os-market-share/desktop/europe" hreflang="en" target="_blank" rel="noopener">Desktop Operating System Market Share Europe</a></h3>
+          <p>Linux passe d'environ 4,0 % en novembre 2025 à 5,4 % en novembre 2026. StatCounter mesure des pages vues et non des ordinateurs : c'est une tendance, pas un nombre exact d'utilisateurs.</p>
+        </div>
+      </article>
     </div>
+  </section>
+
+  <section class="topic" id="europe">
+    <h2>La réponse européenne</h2>
+    <p>
+      La Commission européenne a présenté en juin 2026 un ensemble de mesures sur la souveraineté technologique :
+      semi-conducteurs, cloud, intelligence artificielle et open source.
+    </p>
+    <div class="rows">
+      <article class="row">
+        <p class="source">Commission européenne, en anglais<time datetime="2026-06-03">3 juin 2026</time></p>
+        <div>
+          <h3><a class="link" href="https://digital-strategy.ec.europa.eu/en/library/proposal-cloud-and-ai-development-act-cada" hreflang="en" target="_blank" rel="noopener">Proposal for the Cloud and AI Development Act (CADA)</a></h3>
+          <p>Ce projet de règlement prévoit une méthode commune à toute l'Union pour évaluer la souveraineté des services cloud et d'IA, et un dispositif pour leur adoption par le secteur public. Le texte est encore une proposition : le Parlement et le Conseil doivent l'adopter.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="topic" id="bilan">
+    <h2>Ce que cela change pour un technicien systèmes et réseaux</h2>
+    <p>
+      Choisir un hébergeur ne se limite plus au prix et aux performances : il faut aussi regarder où sont les données, qui contrôle
+      le prestataire et quel droit s'applique. Les compétences Linux, la migration de postes et l'auto-hébergement prennent de la valeur.
+      À mon échelle, c'est ce que je pratique avec TrueNAS, Linux et l'IA exécutée en local, présentés dans
+      <a class="link" href="infrastructure.html">Infrastructure et systèmes</a>.
+    </p>
   </section>
 </div>
 </main>
