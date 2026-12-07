@@ -2,8 +2,22 @@
 
 Site statique publié sur GitHub Pages : https://evaayanami.github.io/Portfolio/
 
-- `index.html` : tout le site (contenu, styles, script)
-- `ico/` : icônes
-- `docs/` : déposer `cv.pdf` et `lettre-motivation.pdf`, les boutons de la page Profil s'activent alors tout seuls
+| Fichier | Contenu |
+|---|---|
+| `index.html` | Accueil |
+| `profil.html` | Profil, CV et lettre de motivation |
+| `projets-personnels.html` | Projets personnels |
+| `projets-bts.html` | Projets BTS SIO internes |
+| `infrastructure.html` | Infrastructure et systèmes |
+| `competences.html` | Compétences |
+| `veille.html` | Veille technologique |
+| `parcours.html` | Parcours |
+| `contact.html` | Contact |
+| `css/style.css` | Styles communs à toutes les pages |
+| `js/theme.js`, `js/main.js` | Mode sombre, menu, encarts PDF |
+| `ico/` | Icônes |
+| `docs/` | Déposer `cv.pdf` et `lettre-motivation.pdf`, les boutons de la page Profil s'activent alors tout seuls |
+
+Le menu est répété dans chaque page : pour ajouter ou renommer une page, le modifier dans tous les fichiers HTML.
 
 Chaque push sur `main` republie le site.
