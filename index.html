@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Portfolio d'Alexandre Rigaud, étudiant en BTS SIO : projets, infrastructure, compétences et parcours">
-<meta name="theme-color" content="#f5f7fa">
+<meta name="theme-color" content="#e3ebfb">
 <title>Alexandre Rigaud — Portfolio</title>
 
 <script>
@@ -19,39 +19,37 @@
 })();
 </script>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-
 <style>
 /* COULEURS */
 
 :root {
   color-scheme:light;
-  --fond:#f5f7fa;
-  --surface:#ffffff;
-  --relief:#e8ecf2;
-  --trait:#12203f1f;
-  --texte:#12203f;
-  --texte-2:#465371;
-  --texte-3:#5f6b84;
-  --rouge:#c4263a;
-  --rouge-fond:#c4263a14;
-  --sans:"IBM Plex Sans",-apple-system,"Segoe UI",sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --fond:#e3ebfb;
+  --panneau:#f5f8ff;
+  --carte:#ffffff;
+  --glace:#e3ebfb;
+  --trait:#0d1b3e1a;
+  --titre:#0d1b3e;
+  --texte:#43527f;
+  --discret:#56648f;
+  --vif:#2f5fe0;
+  --bouton:#0d1b3e;
+  --bouton-texte:#ffffff;
 }
 
 :root[data-theme="dark"] {
   color-scheme:dark;
-  --fond:#0e1117;
-  --surface:#151922;
-  --relief:#202531;
-  --trait:#eef0f51f;
-  --texte:#eef0f5;
-  --texte-2:#b0b6c4;
-  --texte-3:#8b93a6;
-  --rouge:#ff7380;
-  --rouge-fond:#ff73801f;
+  --fond:#0a1020;
+  --panneau:#10182b;
+  --carte:#18223a;
+  --glace:#223052;
+  --trait:#dfe9ff1a;
+  --titre:#eef3ff;
+  --texte:#b3bfdc;
+  --discret:#94a2c6;
+  --vif:#8badff;
+  --bouton:#dfe9ff;
+  --bouton-texte:#0d1b3e;
 }
 
 /* BASE */
@@ -65,11 +63,13 @@
 [hidden] {display:none !important}
 
 body {
-  font-family:var(--sans);
-  font-size:16px;
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif;
   line-height:1.6;
   background:var(--fond);
   color:var(--texte);
+  height:100vh;
+  display:flex;
+  overflow:hidden;
 }
 
 button {
@@ -80,210 +80,183 @@ button {
   cursor:pointer;
 }
 
-a {color:inherit}
-
 :focus-visible {
-  outline:2px solid var(--rouge);
+  outline:2px solid var(--vif);
   outline-offset:2px;
+}
+
+.i {
+  width:18px;
+  height:18px;
+  flex-shrink:0;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.5;
+  stroke-linecap:round;
+  stroke-linejoin:round;
 }
 
 /* MENU */
 
 aside {
-  position:fixed;
-  inset:0 auto 0 0;
   width:248px;
-  padding:32px 16px 24px;
+  flex-shrink:0;
   display:flex;
   flex-direction:column;
-  border-right:1px solid var(--trait);
+  padding:40px 4px 32px 24px;
   overflow-y:auto;
 }
 
 .logo {
-  padding:0 12px;
-  font-size:17px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-size:18px;
   font-weight:600;
-  line-height:24px;
+  color:var(--titre);
+}
+
+.logo-dot {
+  width:40px;
+  height:40px;
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  font-size:15px;
+  color:var(--bouton-texte);
+  background:var(--bouton);
 }
 
 nav {
   display:flex;
   flex-direction:column;
-  gap:2px;
-  margin-top:32px;
+  gap:4px;
+  margin-top:48px;
 }
 
 .nav-item,
 .sub-item {
   display:flex;
   align-items:center;
-  justify-content:space-between;
+  gap:12px;
   width:100%;
-  min-height:36px;
-  padding:0 12px;
-  border-radius:8px;
+  min-height:44px;
+  padding:0 16px;
+  border-radius:12px;
   font-size:15px;
   text-align:left;
-  color:var(--texte-2);
+  color:var(--discret);
   transition:background-color .15s,color .15s;
 }
 
 .sub-item {
-  padding-left:28px;
-  font-size:14px;
+  min-height:36px;
+  padding:0 4px 0 46px;
+  font-size:13px;
 }
 
 .nav-item:hover,
-.sub-item:hover {color:var(--texte)}
+.sub-item:hover {color:var(--vif)}
 
 .nav-item.active,
 .sub-item.active {
-  background:var(--relief);
-  color:var(--texte);
-  font-weight:500;
+  background:var(--carte);
+  color:var(--vif);
+  font-weight:600;
 }
 
-.chev {transition:transform .15s}
+.chev {margin-left:auto; transition:transform .15s}
 .nav-item[aria-expanded="true"] .chev {transform:rotate(180deg)}
 
 .sidebar-foot {
   margin-top:auto;
-  padding:24px 12px 0;
-  font-size:13px;
-  color:var(--texte-3);
+  padding-top:24px;
+  font-size:12px;
+  color:var(--discret);
 }
 
 .menu-btn {display:none}
 
-/* PAGES */
+/* PANNEAU */
 
 main {
-  margin-left:248px;
-  padding:72px 64px 96px;
+  flex:1;
+  min-width:0;
+  margin:20px;
+  padding:64px;
+  overflow-y:auto;
+  border:1px solid var(--trait);
+  border-radius:28px;
+  background:var(--panneau);
 }
 
 .view {
   display:none;
-  max-width:1120px;
+  max-width:1080px;
 }
 
 .view.visible {display:block}
 
 h1 {
-  font-size:40px;
-  font-weight:500;
-  line-height:1.15;
+  font-size:clamp(34px,4vw,48px);
+  font-weight:600;
   letter-spacing:-.02em;
+  line-height:1.15;
+  color:var(--titre);
 }
+
+.accent {color:var(--vif)}
 
 .lead {
-  max-width:620px;
-  margin-top:20px;
-  font-size:18px;
-  color:var(--texte-2);
+  max-width:680px;
+  margin:20px 0 40px;
+  font-size:17px;
+  line-height:1.7;
 }
 
-/* ACCUEIL */
+/* CARTES */
 
-.hero {
+.grid {
   display:grid;
-  grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);
-  gap:56px;
-  align-items:center;
+  grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));
+  gap:20px;
 }
 
-.hero h1 {
-  font-size:52px;
-  line-height:1.06;
-}
+.duo {grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr))}
 
-.btn {
-  display:inline-flex;
-  align-items:center;
-  min-height:44px;
-  padding:0 20px;
-  border-radius:8px;
-  background:var(--texte);
-  color:var(--fond);
-  font-size:15px;
-  font-weight:500;
-  text-decoration:none;
-  transition:background-color .15s;
-}
-
-.btn:hover {background:var(--texte-2)}
-
-.dump {
+.card {
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
   padding:24px;
-  background:var(--surface);
+  background:var(--carte);
   border:1px solid var(--trait);
-  border-radius:12px;
+  border-radius:20px;
 }
 
-.dump table {
-  width:100%;
-  border-collapse:collapse;
-  font-family:var(--mono);
-  font-size:13px;
-  line-height:28px;
-  white-space:nowrap;
-}
-
-.dump th {
-  font-weight:400;
-  text-align:left;
-  color:var(--texte-3);
-}
-
-.dump td {
-  text-align:center;
-  color:var(--texte-2);
-}
-
-.dump .mod {
-  background:var(--rouge-fond);
-  color:var(--rouge);
-  font-weight:500;
-}
-
-.dump figcaption {
-  margin-top:20px;
-  padding-top:16px;
-  border-top:1px solid var(--trait);
-  font-size:14px;
-  color:var(--texte-2);
-}
-
-/* FICHES : une ligne par sujet */
-
-.rows {
-  margin-top:56px;
-  border-bottom:1px solid var(--trait);
-}
-
-.row {
-  display:grid;
-  grid-template-columns:240px minmax(0,1fr) 200px;
-  gap:40px;
-  padding:32px 0;
-  border-top:1px solid var(--trait);
-}
-
-.row h2 {
-  font-size:18px;
-  font-weight:500;
+.card h2 {
+  margin-bottom:8px;
+  font-size:17px;
+  font-weight:600;
   line-height:1.35;
+  color:var(--titre);
 }
 
-.row p {
-  max-width:620px;
-  color:var(--texte-2);
+.card p {font-size:15px}
+.card p + p {margin-top:12px}
+
+.icn {
+  display:grid;
+  place-items:center;
+  width:44px;
+  height:44px;
+  margin-bottom:16px;
+  border-radius:12px;
+  background:var(--glace);
+  color:var(--vif);
 }
 
-.row p + p {margin-top:12px}
-
-.row img {
+.card img {
   display:block;
   width:40px;
   height:40px;
@@ -291,67 +264,68 @@ h1 {
   object-fit:contain;
 }
 
-:root[data-theme="dark"] .row img {
+:root[data-theme="dark"] .card img {
   padding:4px;
   border-radius:8px;
-  background:#eef0f5;
+  background:#eef3ff;
 }
 
 .specs {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:16px;
   list-style:none;
-  font-family:var(--mono);
-  font-size:13px;
-  line-height:24px;
-  color:var(--texte-3);
 }
 
-.row.compact {padding:20px 0}
+.specs li {
+  padding:4px 8px;
+  border-radius:6px;
+  background:var(--glace);
+  font-size:12px;
+  line-height:16px;
+}
 
 .link {
-  color:var(--texte);
-  font-weight:500;
-  text-decoration:underline;
-  text-decoration-color:var(--rouge);
-  text-underline-offset:4px;
-  transition:color .15s;
+  font-size:15px;
+  font-weight:600;
+  color:var(--vif);
+  text-decoration:none;
 }
 
-.link:hover {color:var(--rouge)}
+.link:hover {text-decoration:underline; text-underline-offset:4px}
 
-/* DOCUMENTS PDF */
-
-.docs-title {
-  margin-top:64px;
-  font-size:24px;
-  font-weight:500;
-}
-
-.docs {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:24px;
-  margin-top:24px;
-}
-
-.doc {
-  display:flex;
-  flex-direction:column;
-  align-items:flex-start;
-  padding:24px;
-  background:var(--surface);
-  border:1px solid var(--trait);
+.btn {
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  padding:0 20px;
   border-radius:12px;
+  background:var(--bouton);
+  color:var(--bouton-texte);
+  font-size:15px;
+  font-weight:600;
+  text-decoration:none;
+  white-space:nowrap;
+  transition:background-color .15s;
 }
 
-.doc h3 {
-  font-size:18px;
-  font-weight:500;
+.btn:hover {background:var(--vif)}
+
+.github-box {
+  flex-direction:row;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  max-width:700px;
+  margin-top:32px;
 }
 
-.doc p {
-  margin:4px 0 24px;
-  color:var(--texte-2);
-}
+/* CV ET LETTRE */
+
+.docs {margin-top:20px}
+
+.doc p {margin-bottom:20px}
 
 .doc-actions {
   display:flex;
@@ -365,49 +339,85 @@ h1 {
   margin-top:auto;
   font-size:14px;
   line-height:44px;
-  color:var(--texte-3);
+  color:var(--discret);
+}
+
+/* PARCOURS */
+
+.timeline {
+  max-width:700px;
+  margin-left:6px;
+  padding-left:32px;
+  border-left:2px solid var(--glace);
+}
+
+.tl-item {
+  position:relative;
+  padding-bottom:40px;
+}
+
+.tl-item::before {
+  content:"";
+  position:absolute;
+  left:-39px;
+  top:6px;
+  width:12px;
+  height:12px;
+  border-radius:50%;
+  background:var(--vif);
+}
+
+.date {
+  font-size:14px;
+  color:var(--vif);
+}
+
+.tl-item h2 {
+  margin:4px 0 8px;
+  font-size:18px;
+  font-weight:600;
+  color:var(--titre);
 }
 
 /* BOUTON DE THÈME */
 
 .theme-btn {
   position:fixed;
-  right:24px;
-  bottom:24px;
+  right:40px;
+  bottom:40px;
   z-index:10;
   display:grid;
   place-items:center;
-  width:44px;
-  height:44px;
-  background:var(--surface);
+  width:48px;
+  height:48px;
+  background:var(--carte);
   border:1px solid var(--trait);
-  border-radius:10px;
+  border-radius:14px;
+  color:var(--titre);
   transition:background-color .15s;
 }
 
-.theme-btn:hover {background:var(--relief)}
+.theme-btn:hover {background:var(--glace)}
 .theme-btn .sun,
 :root[data-theme="dark"] .theme-btn .moon {display:none}
 :root[data-theme="dark"] .theme-btn .sun {display:block}
 
 /* ÉCRANS PLUS PETITS */
 
-@media(max-width:1240px) {
-  main {padding:56px 40px 96px}
-  .hero {grid-template-columns:minmax(0,1fr); gap:40px}
-  .dump {max-width:640px}
-  .row {grid-template-columns:200px minmax(0,1fr); gap:16px 32px}
-  .row .specs {grid-column:2}
-  .specs {display:flex; flex-wrap:wrap; gap:0 20px}
+@media(max-width:1000px) {
+  main {padding:40px 32px 96px}
 }
 
 @media(max-width:760px) {
+  body {
+    display:block;
+    height:auto;
+    overflow:visible;
+  }
+
   aside {
-    position:static;
     width:auto;
-    padding:12px 20px;
-    border-right:0;
-    border-bottom:1px solid var(--trait);
+    padding:16px 20px;
   }
 
   .top {
@@ -416,36 +426,29 @@ h1 {
     justify-content:space-between;
   }
 
-  .logo {padding:0}
-
   .menu-btn {
     display:block;
     min-height:44px;
     padding:0 16px;
-    border:1px solid var(--trait);
-    border-radius:8px;
+    border-radius:12px;
+    background:var(--carte);
+    color:var(--titre);
     font-size:15px;
   }
 
-  nav {display:none; margin:12px 0 4px}
+  nav {display:none; margin-top:16px}
   nav.open {display:flex}
-  .nav-item,.sub-item {min-height:44px}
+  .sub-item {min-height:44px}
   .sidebar-foot {display:none}
 
-  main {margin-left:0; padding:40px 20px 96px}
-  h1 {font-size:34px}
-  .hero h1 {font-size:40px}
-  .lead {font-size:17px}
+  main {
+    margin:0 12px 12px;
+    padding:32px 20px 88px;
+    border-radius:24px;
+  }
 
-  .dump {padding:16px}
-  .dump table {font-size:12px}
-  .dump td:nth-child(n+8) {display:none}
-
-  .rows {margin-top:40px}
-  .row,.row.compact {grid-template-columns:minmax(0,1fr); gap:12px; padding:24px 0}
-  .row .specs {grid-column:1}
-  .docs {grid-template-columns:minmax(0,1fr)}
-  .theme-btn {right:16px; bottom:16px}
+  .github-box {flex-direction:column; align-items:flex-start}
+  .theme-btn {right:24px; bottom:24px}
 }
 
 @media(prefers-reduced-motion:reduce) {
@@ -456,18 +459,35 @@ h1 {
 
 <body>
 
+<svg hidden>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM9 21v-8h6v8"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6a1 1 0 0 1 1-1h5l2 3h9a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-school" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5zM6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></symbol>
+  <symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="8" r="2"/><path d="M6 7v10M18 10c0 5-12 2-12 7"/></symbol>
+  <symbol id="i-network" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="10" y="10" width="4" height="4"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+  <symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="m5 11 2-5h10l2 5M3 11h18v6H3zM6 17v2M18 17v2M7 14h.01M17 14h.01"/></symbol>
+  <symbol id="i-window" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 2h8l5 5v15H6zM14 2v5h5M9 13h6M9 17h6"/></symbol>
+</svg>
+
 <aside>
   <div class="top">
-    <div class="logo">Alexandre Rigaud</div>
+    <div class="logo"><span class="logo-dot" aria-hidden="true">AR</span>Alexandre Rigaud</div>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
   </div>
 
   <nav id="nav">
-    <button class="nav-item active" data-view="accueil">Accueil</button>
-    <button class="nav-item" data-view="profil">Profil</button>
+    <button class="nav-item active" data-view="accueil"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg>Accueil</button>
+    <button class="nav-item" data-view="profil"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg>Profil</button>
 
     <button class="nav-item" id="btnProjets" aria-expanded="false" aria-controls="submenu">
-      Projets
+      <svg class="i" aria-hidden="true"><use href="#i-folder"/></svg>Projets
       <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
     </button>
     <div id="submenu" hidden>
@@ -475,9 +495,9 @@ h1 {
       <button class="sub-item" data-view="projets-tech">Infrastructure et systèmes</button>
     </div>
 
-    <button class="nav-item" data-view="competences">Compétences</button>
-    <button class="nav-item" data-view="parcours">Parcours</button>
-    <button class="nav-item" data-view="contact">Contact</button>
+    <button class="nav-item" data-view="competences"><svg class="i" aria-hidden="true"><use href="#i-zap"/></svg>Compétences</button>
+    <button class="nav-item" data-view="parcours"><svg class="i" aria-hidden="true"><use href="#i-school"/></svg>Parcours</button>
+    <button class="nav-item" data-view="contact"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg>Contact</button>
   </nav>
 
   <div class="sidebar-foot">© 2026 Alexandre Rigaud</div>
@@ -488,42 +508,15 @@ h1 {
 <!-- ACCUEIL -->
 
 <section class="view visible" id="accueil">
-  <div class="hero">
-    <div>
-      <h1>Bonjour, je suis Alexandre Rigaud</h1>
-      <p class="lead">
-        Bienvenue sur mon portfolio. Celui-ci reprend toutes les informations à savoir sur mon parcours,
-        mes projets personnels, mes stages passés et futurs, ainsi que mon CV et ma lettre de motivation.
-      </p>
-    </div>
+    <h1>Bonjour, je suis<br><span class="accent">Alexandre Rigaud</span></h1>
+    <p class="lead">
+      Bienvenue sur mon portfolio. Celui-ci reprend toutes les informations à savoir sur mon parcours,
+      mes projets personnels, mes stages passés et futurs, ainsi que mon CV et ma lettre de motivation.
+    </p>
 
-    <!-- Illustration : valeurs inventées, pas un vrai dump -->
-    <figure class="dump">
-      <table aria-hidden="true">
-        <tbody>
-          <tr><th>1C2A0</th><td>02 6C</td><td>02 B6</td><td>03 00</td><td>03 4A</td><td>03 94</td><td>03 DE</td><td>04 28</td><td>04 72</td></tr>
-          <tr><th>1C2B0</th><td>02 FC</td><td>03 44</td><td>03 88</td><td>03 C9</td><td>04 09</td><td>04 49</td><td>04 8A</td><td>04 CF</td></tr>
-          <tr><th>1C2C0</th><td>03 87</td><td>03 CD</td><td>04 0C</td><td>04 47</td><td>04 7E</td><td>04 B6</td><td>04 F1</td><td>05 31</td></tr>
-          <tr><th>1C2D0</th><td>04 08</td><td>04 4E</td><td>04 8A</td><td>04 C1</td><td>04 F4</td><td>05 27</td><td>05 5E</td><td>05 9C</td></tr>
-          <tr><th>1C2E0</th><td>04 7E</td><td>04 C3</td><td class="mod">05 73</td><td class="mod">05 AF</td><td class="mod">05 E6</td><td class="mod">06 1E</td><td>05 D5</td><td>06 13</td></tr>
-          <tr><th>1C2F0</th><td>04 E7</td><td>05 2E</td><td class="mod">05 EA</td><td class="mod">06 2A</td><td class="mod">06 67</td><td class="mod">06 A4</td><td>06 54</td><td>06 94</td></tr>
-          <tr><th>1C300</th><td>05 48</td><td>05 90</td><td class="mod">06 5A</td><td class="mod">06 A2</td><td class="mod">06 E9</td><td class="mod">07 2E</td><td>06 DA</td><td>07 1F</td></tr>
-          <tr><th>1C310</th><td>05 A3</td><td>05 ED</td><td class="mod">06 C7</td><td class="mod">07 19</td><td class="mod">07 6A</td><td class="mod">07 BC</td><td>07 63</td><td>07 AE</td></tr>
-          <tr><th>1C320</th><td>05 FF</td><td>06 4B</td><td class="mod">07 34</td><td class="mod">07 8E</td><td class="mod">07 EB</td><td class="mod">08 48</td><td>07 ED</td><td>08 3C</td></tr>
-          <tr><th>1C330</th><td>06 61</td><td>06 AF</td><td>07 04</td><td>07 5E</td><td>07 BB</td><td>08 18</td><td>08 71</td><td>08 C5</td></tr>
-          <tr><th>1C340</th><td>06 CC</td><td>07 1B</td><td>07 72</td><td>07 D0</td><td>08 31</td><td>08 92</td><td>08 EF</td><td>09 45</td></tr>
-          <tr><th>1C350</th><td>07 44</td><td>07 93</td><td>07 E9</td><td>08 47</td><td>08 A7</td><td>09 07</td><td>09 64</td><td>09 BA</td></tr>
-        </tbody>
-      </table>
-      <figcaption>
-        Illustration d'une cartographie moteur, octets modifiés en rouge.
-        <button class="link" data-view="projets-perso">Voir LeiSkYourEcu</button>
-      </figcaption>
-    </figure>
-  </div>
-
-  <div class="rows">
-    <div class="row">
+  <div class="grid">
+    <div class="card">
+      <div class="icn"><svg class="i" aria-hidden="true"><use href="#i-code"/></svg></div>
       <h2>Développement de logiciels expérimentaux</h2>
       <p>
         Création de logiciels informatiques expérimentaux répondant à une question personnelle sur une possibilité
@@ -532,7 +525,8 @@ h1 {
       </p>
     </div>
 
-    <div class="row">
+    <div class="card">
+      <div class="icn"><svg class="i" aria-hidden="true"><use href="#i-branch"/></svg></div>
       <h2>Open source</h2>
       <p>
         Je suis un grand utilisateur et seeder dans le domaine de l'open source. J'aime toucher à mon système et ne pas être
@@ -547,7 +541,8 @@ h1 {
       </ul>
     </div>
 
-    <div class="row">
+    <div class="card">
+      <div class="icn"><svg class="i" aria-hidden="true"><use href="#i-network"/></svg></div>
       <h2>Expérimentation et description de projet</h2>
       <p>
         Durant mes différents projets et mon parcours personnel, j'ai été amené à concevoir des réseaux,
@@ -556,31 +551,49 @@ h1 {
         au serveur de sauvegarde que je leur ai monté et mis en place au préalable (Menuiserie Picon, 19100, Objats).
       </p>
     </div>
+  </div>
 
-    <div class="row">
+  <div class="card github-box">
+    <div>
       <h2>Retrouvez-moi sur GitHub</h2>
       <p>Mes projets et expérimentations informatiques.</p>
-      <div>
-        <a class="btn" href="https://github.com/EvaAyanami" target="_blank" rel="noopener">Ouvrir GitHub</a>
-      </div>
     </div>
+    <a class="btn" href="https://github.com/EvaAyanami" target="_blank" rel="noopener">Ouvrir GitHub</a>
   </div>
 </section>
 
 <!-- PROFIL -->
 
 <section class="view" id="profil">
-  <h1>Mon profil</h1>
+  <h1>Mon <span class="accent">profil</span></h1>
   <p class="lead">
     Je m'intéresse particulièrement à la conception de logiciels, à l'informatique système et aux technologies
     qui permettent de construire des solutions concrètes.
   </p>
 
+  <div class="grid">
+    <div class="card">
+      <div class="icn"><svg class="i" aria-hidden="true"><use href="#i-code"/></svg></div>
+      <h2>Développement</h2>
+      <p>Conception d'applications, programmation système, interfaces graphiques et outils spécialisés par rapport à une contrainte.</p>
+    </div>
+    <div class="card">
+      <div class="icn"><svg class="i" aria-hidden="true"><use href="#i-cpu"/></svg></div>
+      <h2>Intelligence artificielle</h2>
+      <p>Expérimentation avec les modèles de langage locaux, les assistants IA et leur intégration dans des projets.</p>
+    </div>
+    <div class="card">
+      <div class="icn"><svg class="i" aria-hidden="true"><use href="#i-server"/></svg></div>
+      <h2>Infrastructure</h2>
+      <p>Linux, serveurs personnels, virtualisation, stockage et réseaux informatiques.</p>
+    </div>
+  </div>
+
   <!-- Les boutons apparaissent dès que le PDF existe dans docs/ -->
-  <h2 class="docs-title">Mes documents</h2>
-  <div class="docs">
-    <article class="doc" data-pdf="docs/cv.pdf">
-      <h3>CV</h3>
+  <div class="grid duo docs">
+    <article class="card doc" data-pdf="docs/cv.pdf">
+      <div class="icn"><svg class="i" aria-hidden="true"><use href="#i-file"/></svg></div>
+      <h2>CV</h2>
       <p>Mon parcours, mes compétences et mes expériences</p>
       <div class="doc-actions" hidden>
         <a class="btn" href="docs/cv.pdf" target="_blank" rel="noopener">Ouvrir le CV</a>
@@ -589,8 +602,9 @@ h1 {
       <span class="doc-wait">PDF à venir</span>
     </article>
 
-    <article class="doc" data-pdf="docs/lettre-motivation.pdf">
-      <h3>Lettre de motivation</h3>
+    <article class="card doc" data-pdf="docs/lettre-motivation.pdf">
+      <div class="icn"><svg class="i" aria-hidden="true"><use href="#i-file"/></svg></div>
+      <h2>Lettre de motivation</h2>
       <p>Ce que je recherche et pourquoi</p>
       <div class="doc-actions" hidden>
         <a class="btn" href="docs/lettre-motivation.pdf" target="_blank" rel="noopener">Ouvrir la lettre</a>
@@ -599,33 +613,19 @@ h1 {
       <span class="doc-wait">PDF à venir</span>
     </article>
   </div>
-
-  <div class="rows">
-    <div class="row">
-      <h2>Développement</h2>
-      <p>Conception d'applications, programmation système, interfaces graphiques et outils spécialisés par rapport à une contrainte.</p>
-    </div>
-    <div class="row">
-      <h2>Intelligence artificielle</h2>
-      <p>Expérimentation avec les modèles de langage locaux, les assistants IA et leur intégration dans des projets.</p>
-    </div>
-    <div class="row">
-      <h2>Infrastructure</h2>
-      <p>Linux, serveurs personnels, virtualisation, stockage et réseaux informatiques.</p>
-    </div>
-  </div>
 </section>
 
 <!-- PROJETS -->
 
 <section class="view" id="projets-perso">
-  <h1>Mes projets</h1>
+  <h1>Mes <span class="accent">projets</span></h1>
   <p class="lead">
     Des projets personnels développés autour de mes centres d'intérêt : logiciels, programmation, systèmes et technologies.
   </p>
 
-  <div class="rows">
-    <article class="row">
+  <div class="grid">
+    <article class="card">
+      <div class="icn"><svg class="i" aria-hidden="true"><use href="#i-zap"/></svg></div>
       <h2>ElectrARCH</h2>
       <div>
         <p>
@@ -637,7 +637,8 @@ h1 {
       <ul class="specs"><li>Rust</li><li>Linux</li><li>macOS</li><li>Électricité</li></ul>
     </article>
 
-    <article class="row">
+    <article class="card">
+      <div class="icn"><svg class="i" aria-hidden="true"><use href="#i-car"/></svg></div>
       <h2>LeiSkYourEcu</h2>
       <div>
         <p>
@@ -653,7 +654,8 @@ h1 {
       <ul class="specs"><li>Programmation</li><li>Automobile</li><li>ECU</li></ul>
     </article>
 
-    <article class="row">
+    <article class="card">
+      <div class="icn"><svg class="i" aria-hidden="true"><use href="#i-window"/></svg></div>
       <h2>Portfolio ImGui Web</h2>
       <p>Expérimentation autour de Dear ImGui et du développement d'interfaces graphiques dans un environnement web.</p>
       <ul class="specs"><li>C++</li><li>Dear ImGui</li><li>WebAssembly</li></ul>
@@ -664,13 +666,13 @@ h1 {
 <!-- INFRASTRUCTURE -->
 
 <section class="view" id="projets-tech">
-  <h1>Infrastructure et systèmes</h1>
+  <h1>Infrastructure et <span class="accent">systèmes</span></h1>
   <p class="lead">
     Expérimentations personnelles autour des systèmes d'exploitation, du stockage, des serveurs et de l'intelligence artificielle.
   </p>
 
-  <div class="rows">
-    <div class="row">
+  <div class="grid">
+    <div class="card">
       <div><img src="ico/Disk.png" alt=""><h2>Hardware</h2></div>
       <p>
         Infrastructure personnelle basée sur des serveurs, des machines particulières (BC250, carte mère custom double ou
@@ -679,7 +681,7 @@ h1 {
       <ul class="specs"><li>Linux</li><li>macOS</li><li>CPU</li><li>GPU</li><li>AMD EPYC</li><li>Xeon E3/E5</li></ul>
     </div>
 
-    <div class="row">
+    <div class="card">
       <div><img src="ico/truenas.png" alt=""><h2>TrueNAS et stockage</h2></div>
       <p>
         Expérimentation autour du stockage réseau, notamment la sauvegarde d'utilisateurs, de devis/factures et de documents
@@ -690,7 +692,7 @@ h1 {
       <ul class="specs"><li>TrueNAS</li><li>NAS</li><li>Serveur</li><li>Réseaux</li></ul>
     </div>
 
-    <div class="row">
+    <div class="card">
       <div><img src="ico/claude.png" alt=""><h2>IA locale</h2></div>
       <p>
         Tests de modèles de langage exécutés localement, utilisation de ressources GPU, notamment Qwen, DeepSeek et ChatGPT OSS
@@ -699,7 +701,7 @@ h1 {
       <ul class="specs"><li>LLM</li><li>Qwen 7B</li><li>Qwen 70B</li><li>DeepSeek</li><li>ChatGPT OSS</li><li>GPU</li><li>CPU</li></ul>
     </div>
 
-    <div class="row">
+    <div class="card">
       <div><img src="ico/Linux.png" alt=""><h2>Environnements Linux</h2></div>
       <p>
         Personnalisation de distributions Linux, notamment Zorin, Debian, mais surtout Arch Linux par l'intermédiaire de CachyOS,
@@ -714,43 +716,43 @@ h1 {
 <!-- COMPETENCES -->
 
 <section class="view" id="competences">
-  <h1>Mes compétences</h1>
+  <h1>Mes <span class="accent">compétences</span></h1>
   <p class="lead">Langages, environnements et outils que j'utilise ou explore dans mes projets personnels.</p>
 
-  <div class="rows">
-    <div class="row compact"><h2>Programmation</h2><p>Rust, C++, Java, Python</p></div>
-    <div class="row compact"><h2>Développement web</h2><p>HTML, CSS, JavaScript</p></div>
-    <div class="row compact"><h2>Systèmes</h2><p>Linux, Arch Linux, macOS, Windows</p></div>
-    <div class="row compact"><h2>Infrastructure</h2><p>TrueNAS, serveurs, réseaux, stockage</p></div>
-    <div class="row compact"><h2>Graphisme logiciel</h2><p>Dear ImGui, OpenGL, interfaces graphiques</p></div>
-    <div class="row compact"><h2>Technologies</h2><p>Intelligence artificielle, LLM locaux, électronique</p></div>
+  <div class="grid">
+    <div class="card"><h2>Programmation</h2><p>Rust<br>C++<br>Java<br>Python</p></div>
+    <div class="card"><h2>Développement web</h2><p>HTML<br>CSS<br>JavaScript</p></div>
+    <div class="card"><h2>Systèmes</h2><p>Linux<br>Arch Linux<br>macOS<br>Windows</p></div>
+    <div class="card"><h2>Infrastructure</h2><p>TrueNAS<br>Serveurs<br>Réseaux<br>Stockage</p></div>
+    <div class="card"><h2>Graphisme logiciel</h2><p>Dear ImGui<br>OpenGL<br>Interfaces graphiques</p></div>
+    <div class="card"><h2>Technologies</h2><p>Intelligence artificielle<br>LLM locaux<br>Électronique</p></div>
   </div>
 </section>
 
 <!-- PARCOURS -->
 
 <section class="view" id="parcours">
-  <h1>Mon parcours</h1>
+  <h1>Mon <span class="accent">parcours</span></h1>
   <p class="lead">Un parcours technique orienté vers les technologies, l'ingénierie et l'informatique.</p>
 
-  <div class="rows">
-    <div class="row">
+  <div class="timeline">
+    <div class="tl-item">
+      <span class="date">Formation initiale</span>
       <h2>Baccalauréat STI2D</h2>
       <p>Lycée Georges Cabanis. Formation technologique avec une approche orientée systèmes, innovation et ingénierie.</p>
-      <ul class="specs"><li>Formation initiale</li></ul>
     </div>
-    <div class="row">
+    <div class="tl-item">
+      <span class="date">Études supérieures</span>
       <h2>BTS SIO</h2>
       <p>BTS destiné à la gestion et à l'administration des systèmes de réseaux et de serveurs.</p>
-      <ul class="specs"><li>Études supérieures</li></ul>
     </div>
-    <div class="row">
+    <div class="tl-item">
+      <span class="date">Projets personnels</span>
       <h2>Développement informatique</h2>
       <p>
         Développement de logiciels personnels, expérimentation avec les systèmes Linux, les langages de programmation
         et l'intelligence artificielle.
       </p>
-      <ul class="specs"><li>Projets personnels</li></ul>
     </div>
   </div>
 </section>
@@ -758,27 +760,35 @@ h1 {
 <!-- CONTACT -->
 
 <section class="view" id="contact">
-  <h1>Entrons en contact</h1>
+  <h1>Entrons en <span class="accent">contact</span></h1>
   <p class="lead">
     Pour découvrir mes projets, consulter mon code source ou échanger autour du développement et des technologies.
   </p>
 
-  <div class="rows">
-    <div class="row">
+  <div class="grid duo">
+    <div class="card">
       <div><img src="ico/github.png" alt=""><h2>GitHub</h2></div>
       <div>
         <p>Retrouvez mes projets open source et mes expérimentations.</p>
         <p><a class="link" href="https://github.com/EvaAyanami" target="_blank" rel="noopener">github.com/EvaAyanami</a></p>
       </div>
     </div>
-    <div class="row">
+    <div class="card">
+      <div><img src="ico/linkedin.svg" alt=""><h2>LinkedIn</h2></div>
+      <div>
+        <p>Retrouvez mon profil professionnel.</p>
+        <!-- Remplacer par : <p><a class="link" href="ADRESSE DU PROFIL" target="_blank" rel="noopener">Voir mon profil LinkedIn</a></p> -->
+        <p>Lien à venir</p>
+      </div>
+    </div>
+    <div class="card">
       <div><img src="ico/mail.png" alt=""><h2>Mail</h2></div>
       <div>
         <p>Mon mail, ci-joint, pour me contacter de manière simple.</p>
         <p><a class="link" href="mailto:alexandre.rigaudg@gmail.com">Me contacter</a></p>
       </div>
     </div>
-    <div class="row">
+    <div class="card">
       <div><img src="ico/fluxer.png" alt=""><h2>Fluxer</h2></div>
       <div>
         <p>Discuter des projets open source et/ou expérimentations.</p>
@@ -821,6 +831,7 @@ function show(id) {
   views.forEach(view => view.classList.toggle('visible', view.id === id));
   menuItems.forEach(item => item.classList.toggle('active', item.dataset.view === id));
   if (id.startsWith('projets-')) openProjets(true);
+  document.querySelector('main').scrollTop = 0;
   window.scrollTo(0, 0);
 }
 
@@ -844,7 +855,7 @@ menuBtn.addEventListener('click', () => openMenu(!nav.classList.contains('open')
 function setTheme(theme) {
   root.dataset.theme = theme;
   themeBtn.setAttribute('aria-label', theme === 'dark' ? 'Activer le mode clair' : 'Activer le mode sombre');
-  document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#0e1117' : '#f5f7fa';
+  document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#0a1020' : '#e3ebfb';
 }
 
 setTheme(root.dataset.theme);
