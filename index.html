@@ -1,569 +1,1018 @@
+
 <!DOCTYPE html>
-<html lang="fr" data-theme="light">
+<html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Portfolio d'Alexandre Rigaud — Étudiant en BTS SIO (option SLAM). Projets de développement, stages, compétences techniques et veille technologique." />
-  <title>Alexandre Rigaud — Portfolio BTS SIO</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#eef3ff">
+<title>Alexandre Rigaud — Portfolio</title>
+
+<style>
+:root {
+  --nuit:#0d1b3e;
+  --bleu:#2b4c9b;
+  --vif:#4f7cff;
+  --glace:#dfe9ff;
+  --blanc:#f7f9ff;
+  --rouge:#d8323f;
+  --texte:#1a2a52;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body {
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",
+  "Segoe UI",sans-serif;
+  background:linear-gradient(160deg,#eef3ff,#dfe9ff 55%,#cdd9f5);
+  color:var(--texte);
+  min-height:100vh;
+  display:flex;
+  overflow:hidden;
+}
+
+/* SIDEBAR */
+
+aside {
+  width:245px;
+  flex-shrink:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  padding:40px 0 30px 28px;
+  z-index:5;
+}
+
+.logo {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-weight:800;
+  font-size:19px;
+  color:var(--nuit);
+  margin-bottom:55px;
+}
+
+.logo-dot {
+  width:38px;
+  height:38px;
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  color:white;
+  background:linear-gradient(135deg,var(--vif),var(--nuit));
+  box-shadow:0 8px 22px #2b4c9b55;
+}
+
+nav {
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+}
+
+.nav-item {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:13px 17px;
+  width:195px;
+  border:0;
+  border-radius:14px;
+  background:transparent;
+  color:#5a6b9c;
+  font-size:14px;
+  text-align:left;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.nav-item:hover {
+  background:#ffffff88;
+  color:var(--bleu);
+  transform:translateX(4px);
+}
+
+.nav-item.active {
+  background:#ffffffed;
+  color:var(--bleu);
+  font-weight:700;
+  box-shadow:0 6px 20px #2b4c9b20;
+}
+
+.chev {
+  margin-left:auto;
+  transition:transform .3s;
+}
+
+.nav-item.expanded .chev {
+  transform:rotate(180deg);
+}
+
+.submenu {
+  display:grid;
+  grid-template-rows:0fr;
+  transition:grid-template-rows .35s ease;
+}
+
+.submenu-inner {
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+}
+
+.submenu.open {
+  grid-template-rows:1fr;
+}
+
+.sub-item {
+  border:0;
+  background:transparent;
+  color:#7a89b5;
+  padding:10px 12px 10px 43px;
+  text-align:left;
+  cursor:pointer;
+  font-size:13px;
+  border-radius:10px;
+  transition:.25s;
+}
+
+.sub-item:hover,
+.sub-item.active {
+  color:var(--vif);
+  background:#ffffffaa;
+}
+
+.sidebar-foot {
+  font-size:11px;
+  color:#8fa0cc;
+}
+
+/* MAIN */
+
+main {
+  flex:1;
+  position:relative;
+  overflow:hidden;
+  margin:20px;
+  border-radius:28px;
+  background:#ffffff88;
+  backdrop-filter:blur(30px);
+  box-shadow:0 20px 60px #0d1b3e20;
+}
+
+.view {
+  position:absolute;
+  inset:0;
+  padding:60px 65px;
+  overflow-y:auto;
+  opacity:0;
+  visibility:hidden;
+  transform:translateY(20px);
+  transition:opacity .4s,transform .4s,visibility .4s;
+}
+
+.view.visible {
+  opacity:1;
+  visibility:visible;
+  transform:translateY(0);
+}
+
+.tag {
+  display:inline-block;
+  padding:7px 14px;
+  border-radius:100px;
+  background:var(--glace);
+  color:var(--bleu);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  margin-bottom:22px;
+}
+
+h1 {
+  font-size:clamp(34px,4vw,52px);
+  font-weight:800;
+  letter-spacing:-1.5px;
+  color:var(--nuit);
+  line-height:1.12;
+}
+
+.accent {color:var(--vif)}
+.red {color:var(--rouge)}
+
+.lead {
+  font-size:16px;
+  line-height:1.8;
+  color:#4a5a8c;
+  max-width:680px;
+  margin:20px 0 35px;
+}
+
+/* CARDS */
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:18px;
+  max-width:1050px;
+}
+
+.card {
+  padding:25px;
+  background:#ffffffdc;
+  border:1px solid white;
+  border-radius:20px;
+  box-shadow:0 8px 26px #0d1b3e0c;
+  transition:.3s;
+  display:flex;
+  flex-direction:column;
+  min-height:190px;
+}
+
+.card:hover {
+  transform:translateY(-6px);
+  box-shadow:0 18px 40px #2b4c9b22;
+}
+
+.icn {
+  width:44px;
+  height:44px;
+  border-radius:13px;
+  display:grid;
+  place-items:center;
+  font-size:21px;
+  background:var(--glace);
+  margin-bottom:17px;
+}
+
+.card h3 {
+  color:var(--nuit);
+  font-size:17px;
+  margin-bottom:9px;
+}
+
+.card p {
+  font-size:13px;
+  line-height:1.7;
+  color:#6a7aa8;
+}
+
+.card-link {
+  display:inline-block;
+  margin-top:auto;
+  padding-top:18px;
+  color:var(--vif);
+  font-weight:700;
+  font-size:13px;
+  text-decoration:none;
+}
+
+.card-link:hover {
+  color:var(--rouge);
+}
+
+.tech {
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  margin-top:14px;
+}
+
+.tech span {
+  font-size:10px;
+  padding:5px 9px;
+  background:#edf2ff;
+  color:#4966a7;
+  border-radius:20px;
+}
+
+/* TIMELINE */
+
+.timeline {
+  max-width:700px;
+  margin-top:35px;
+  padding-left:25px;
+  border-left:2px solid var(--glace);
+}
+
+.tl-item {
+  position:relative;
+  padding:0 0 35px 20px;
+}
+
+.tl-item::before {
+  content:"";
+  position:absolute;
+  left:-31px;
+  top:4px;
+  width:11px;
+  height:11px;
+  border-radius:50%;
+  background:var(--vif);
+  border:3px solid white;
+  box-shadow:0 0 0 3px #4f7cff30;
+}
+
+.tl-item .date {
+  color:var(--vif);
+  font-size:11px;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:1px;
+}
+
+.tl-item h3 {
+  margin:7px 0;
+  color:var(--nuit);
+  font-size:17px;
+}
+
+.tl-item p {
+  color:#6a7aa8;
+  font-size:13px;
+  line-height:1.7;
+}
+
+/* SKILLS */
+
+.skills {
+  max-width:900px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:15px;
+  margin-top:30px;
+}
+
+.skill {
+  padding:20px;
+  background:#ffffffdc;
+  border-radius:17px;
+  border:1px solid white;
+}
+
+.skill h3 {
+  color:var(--nuit);
+  margin-bottom:12px;
+  font-size:15px;
+}
+
+.skill p {
+  color:#6a7aa8;
+  font-size:13px;
+  line-height:1.8;
+}
+
+/* GITHUB */
+
+.github-box {
+  margin-top:30px;
+  padding:25px;
+  background:#ffffffdc;
+  border-radius:20px;
+  max-width:700px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+}
+
+.github-box h3 {
+  color:var(--nuit);
+  margin-bottom:7px;
+}
+
+.github-box p {
+  font-size:13px;
+  color:#6a7aa8;
+}
+
+.btn {
+  display:inline-block;
+  padding:12px 19px;
+  background:var(--nuit);
+  color:white;
+  border-radius:12px;
+  text-decoration:none;
+  font-size:13px;
+  font-weight:700;
+  white-space:nowrap;
+  transition:.25s;
+}
+
+.btn:hover {
+  background:var(--vif);
+  transform:translateY(-2px);
+}
+
+/* FOOTER */
+
+.section-footer {
+  margin-top:40px;
+  color:#8fa0cc;
+  font-size:12px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:760px) {
+  body {
+    flex-direction:column;
+    overflow:auto;
+  }
+
+  aside {
+    width:100%;
+    padding:20px;
+    gap:20px;
+  }
+
+  .logo {
+    margin-bottom:20px;
+  }
+
+  nav {
+    flex-direction:row;
+    flex-wrap:wrap;
+  }
+
+  .nav-item {
+    width:auto;
+    padding:10px 12px;
+  }
+
+  .submenu {
+    display:none;
+    width:100%;
+  }
+
+  .submenu.open {
+    display:block;
+  }
+
+  main {
+    margin:0 12px 12px;
+    min-height:75vh;
+    overflow:hidden;
+  }
+
+  .view {
+    padding:30px 22px;
+  }
+
+  .github-box {
+    flex-direction:column;
+    align-items:flex-start;
+  }
+}
+</style>
 </head>
+
 <body>
-  <a class="skip-link" href="#accueil">Aller au contenu principal</a>
 
-  <!-- Barre de navigation -->
-  <header class="site-header" id="top">
-    <div class="container nav-container">
-      <a href="#accueil" class="brand" aria-label="Accueil Alexandre Rigaud">
-        <span class="brand-mark" aria-hidden="true">AR</span>
-        <span class="brand-text">Alexandre Rigaud</span>
-      </a>
-
-      <nav class="nav-links" id="nav-menu" aria-label="Navigation principale">
-        <a href="#apropos" class="nav-link">À propos</a>
-        <a href="#bts" class="nav-link">BTS SIO</a>
-        <a href="#competences" class="nav-link">Compétences</a>
-        <a href="#projets" class="nav-link">Projets</a>
-        <a href="#stages" class="nav-link">Stages</a>
-        <a href="#veille" class="nav-link">Veille</a>
-        <a href="#contact" class="nav-link">Contact</a>
-      </nav>
-
-      <div class="nav-actions">
-        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Changer de thème" title="Changer de thème">
-          <span class="theme-icon theme-icon-sun" aria-hidden="true">☀️</span>
-          <span class="theme-icon theme-icon-moon" aria-hidden="true">🌙</span>
-        </button>
-        <button class="icon-btn menu-toggle" id="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-menu">
-          <span class="hamburger" aria-hidden="true"></span>
-        </button>
-      </div>
+<aside>
+  <div>
+    <div class="logo">
+      <div class="logo-dot">AR</div>
+      Alexandre Rigaud
     </div>
-  </header>
 
-  <main>
-    <!-- Hero -->
-    <section class="hero" id="accueil">
-      <div class="container hero-grid">
-        <div class="hero-content">
-          <p class="eyebrow">
-            <span class="status-dot" aria-hidden="true"></span>
-            Étudiant en BTS SIO · Option SLAM
-          </p>
-          <h1>
-            Bonjour, je suis <span class="accent-text">Alexandre Rigaud</span>.
-          </h1>
-          <p class="hero-subtitle">
-            Futur développeur d'applications web et logicielles. Ce portfolio présente mon parcours en BTS Services Informatiques aux Organisations, mes réalisations académiques et professionnelles, ainsi que ma veille technologique.
-          </p>
-          <div class="hero-cta">
-            <a href="#projets" class="btn btn-primary">Voir mes projets</a>
-            <a href="#contact" class="btn btn-secondary">Me contacter</a>
-            <!-- Remplacez le lien ci-dessous par votre vrai fichier PDF dans assets/ -->
-            <a href="#bts" class="btn btn-ghost">Dossier BTS &amp; CV</a>
-          </div>
-          <dl class="hero-metrics">
-            <div>
-              <dt>Formation</dt>
-              <dd>BTS SIO SLAM</dd>
-            </div>
-            <div>
-              <dt>Spécialité</dt>
-              <dd>Web &amp; Applicatif</dd>
-            </div>
-            <div>
-              <dt>Disponibilité</dt>
-              <dd>Stage / Alternance</dd>
-            </div>
-          </dl>
-        </div>
+    <nav id="nav">
+      <button class="nav-item active" data-view="accueil">
+        ⌂ Accueil
+      </button>
 
-        <aside class="hero-card" aria-label="Fiche profil rapide">
-          <div class="code-window">
-            <div class="code-window-bar">
-              <span class="dot red"></span>
-              <span class="dot yellow"></span>
-              <span class="dot green"></span>
-              <span class="code-filename">alexandre-rigaud.json</span>
-            </div>
-            <pre class="code-body"><code>{
-  <span class="tok-key">"nom"</span>: <span class="tok-str">"Alexandre Rigaud"</span>,
-  <span class="tok-key">"formation"</span>: <span class="tok-str">"BTS SIO - Option SLAM"</span>,
-  <span class="tok-key">"interets"</span>: [
-    <span class="tok-str">"Développement Web"</span>,
-    <span class="tok-str">"Bases de données"</span>,
-    <span class="tok-str">"Architecture logicielle"</span>
-  ],
-  <span class="tok-key">"objectif"</span>: <span class="tok-str">"Concevoir des solutions fiables et maintenables"</span>,
-  <span class="tok-key">"github"</span>: <span class="tok-str">"github.com/alexandre-rigaud"</span>
-}</code></pre>
-          </div>
-        </aside>
-      </div>
-    </section>
+      <button class="nav-item" data-view="profil">
+        ◉ Profil
+      </button>
 
-    <!-- À propos -->
-    <section class="section" id="apropos">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tag">01 · Présentation</span>
-          <h2>À propos de moi</h2>
-        </div>
+      <button class="nav-item" id="btnProjets" aria-expanded="false">
+        ▣ Projets <span class="chev">▾</span>
+      </button>
 
-        <div class="about-grid">
-          <div class="about-text card">
-            <h3>Mon parcours et mes objectifs</h3>
-            <p>
-              Passionné par l'informatique et la résolution de problèmes concrets, j'ai choisi le <strong>BTS SIO (Services Informatiques aux Organisations)</strong> avec l'option <strong>SLAM</strong> afin de me spécialiser dans la conception et le développement d'applications.
-            </p>
-            <p>
-              Au fil de mes cours, travaux pratiques et périodes en entreprise, j'ai appris à analyser un besoin métier, modéliser une base de données, développer des interfaces ergonomiques et collaborer efficacement avec Git.
-            </p>
-            <p class="note-box">
-              <strong>À personnaliser :</strong> Ajoutez ici votre lycée/école, votre ville, votre parcours (Baccalauréat, projets personnels) et ce que vous recherchez après le BTS (Licence pro, Bachelor, école d'ingénieurs ou emploi).
-            </p>
-          </div>
-
-          <div class="timeline card">
-            <h3>Parcours scolaire</h3>
-            <ul class="timeline-list">
-              <li>
-                <span class="timeline-date">2025 — 2027</span>
-                <div>
-                  <h4>BTS SIO — Option SLAM</h4>
-                  <p>Établissement à renseigner · Développement web, POO, bases de données, cybersécurité.</p>
-                </div>
-              </li>
-              <li>
-                <span class="timeline-date">2024 — 2025</span>
-                <div>
-                  <h4>Baccalauréat (Général / Technologique / Pro)</h4>
-                  <p>Établissement à renseigner · Spécialités / Mention à compléter.</p>
-                </div>
-              </li>
-            </ul>
-          </div>
+      <div class="submenu" id="submenu">
+        <div class="submenu-inner">
+          <button class="sub-item" data-view="projets-perso">
+            Projets personnels
+          </button>
+          <button class="sub-item" data-view="projets-tech">
+            Infrastructure & systèmes
+          </button>
         </div>
       </div>
-    </section>
 
-    <!-- BTS SIO -->
-    <section class="section section-alt" id="bts">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tag">02 · Formation</span>
-          <h2>Le BTS SIO &amp; l'épreuve E5 / E6</h2>
-          <p class="section-lead">
-            Le Brevet de Technicien Supérieur Services Informatiques aux Organisations forme aux métiers de l'informatique selon deux spécialités complémentaires.
-          </p>
-        </div>
+      <button class="nav-item" data-view="competences">
+        ⚡ Compétences
+      </button>
 
-        <div class="cards-2">
-          <article class="card bts-card bts-active">
-            <div class="card-badge">Mon option</div>
-            <h3>Option SLAM</h3>
-            <p class="muted">Solutions Logicielles et Applications Métiers</p>
-            <p>
-              Centrée sur le cycle de vie des applications : analyse des besoins, conception UML/Merise, développement web et applicatif, tests, sécurisation et maintenance.
-            </p>
-            <ul class="check-list">
-              <li>Développement front-end &amp; back-end</li>
-              <li>Modélisation et gestion de bases de données</li>
-              <li>Programmation orientée objet &amp; API</li>
-            </ul>
-          </article>
+      <button class="nav-item" data-view="parcours">
+        ✦ Parcours
+      </button>
 
-          <article class="card bts-card">
-            <div class="card-badge badge-neutral">Autre option</div>
-            <h3>Option SISR</h3>
-            <p class="muted">Solutions d'Infrastructure, Systèmes et Réseaux</p>
-            <p>
-              Orientée vers l'administration des serveurs, l'architecture réseau, la virtualisation, le maintien en condition opérationnelle et la sécurité des infrastructures.
-            </p>
-            <ul class="check-list">
-              <li>Administration systèmes Linux / Windows</li>
-              <li>Routage, commutation et sécurité réseau</li>
-              <li>Supervision et haute disponibilité</li>
-            </ul>
-          </article>
-        </div>
+      <button class="nav-item" data-view="contact">
+        ✉ Contact
+      </button>
+    </nav>
+  </div>
 
-        <div class="card dossier-banner">
-          <div>
-            <h3>Documents officiels &amp; Tableau de synthèse</h3>
-            <p>
-              Préparez vos liens directs pour le jury : CV au format PDF et tableau de synthèse des réalisations professionnelles.
-            </p>
-          </div>
-          <div class="dossier-actions">
-            <!-- Placez vos fichiers PDF dans un dossier assets/ et mettez à jour href="..." -->
-            <a class="btn btn-primary" href="#" data-placeholder-link="assets/cv-alexandre-rigaud.pdf">
-              Télécharger mon CV (PDF)
-            </a>
-            <a class="btn btn-secondary" href="#" data-placeholder-link="assets/tableau-synthese-bts-sio.pdf">
-              Tableau de synthèse
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
+  <div class="sidebar-foot">
+    © 2026 — Alexandre Rigaud
+  </div>
+</aside>
 
-    <!-- Compétences -->
-    <section class="section" id="competences">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tag">03 · Savoir-faire</span>
-          <h2>Compétences techniques</h2>
-          <p class="section-lead">
-            Technologies et outils manipulés au cours de ma formation et de mes projets.
-          </p>
-        </div>
+<main>
 
-        <div class="skills-grid">
-          <article class="card skill-group">
-            <h3>Front-end</h3>
-            <div class="tag-list">
-              <span class="tag">HTML5</span>
-              <span class="tag">CSS3 / Flexbox / Grid</span>
-              <span class="tag">JavaScript (ES6+)</span>
-              <span class="tag">Responsive Design</span>
-              <span class="tag">Bootstrap / Tailwind</span>
-            </div>
-          </article>
+<!-- ACCUEIL -->
 
-          <article class="card skill-group">
-            <h3>Back-end &amp; Applicatif</h3>
-            <div class="tag-list">
-              <span class="tag">PHP</span>
-              <span class="tag">Python</span>
-              <span class="tag">C# / Java</span>
-              <span class="tag">Architecture MVC</span>
-              <span class="tag">API REST</span>
-            </div>
-          </article>
+<section class="view visible" id="accueil">
+  <span class="tag">Portfolio</span>
 
-          <article class="card skill-group">
-            <h3>Données &amp; Modélisation</h3>
-            <div class="tag-list">
-              <span class="tag">SQL</span>
-              <span class="tag">MySQL / MariaDB</span>
-              <span class="tag">PostgreSQL</span>
-              <span class="tag">Merise (MCD/MLD)</span>
-              <span class="tag">UML</span>
-            </div>
-          </article>
+  <h1>
+    Bonjour, je suis<br>
+    <span class="accent">Alexandre Rigaud</span>.
+  </h1>
 
-          <article class="card skill-group">
-            <h3>Outils &amp; Méthodes</h3>
-            <div class="tag-list">
-              <span class="tag">Git &amp; GitHub</span>
-              <span class="tag">VS Code</span>
-              <span class="tag">Linux / CLI</span>
-              <span class="tag">Docker (bases)</span>
-              <span class="tag">Méthode Agile</span>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
+  <p class="lead">
+    Bienvenue sur mon PorteFolio, celui ci reprends tout les informations a savoir sur mon parcours,
+    mes projets personnel, mes stages passé et futur, ainsi que mon cv et ma lettre de motivation.
+  </p>
 
-    <!-- Projets -->
-    <section class="section section-alt" id="projets">
-      <div class="container">
-        <div class="section-header section-header-row">
-          <div>
-            <span class="section-tag">04 · Réalisations</span>
-            <h2>Mes projets</h2>
-            <p class="section-lead">
-              Exemples de réalisations à remplacer ou compléter avec vos propres projets de BTS et personnels.
-            </p>
-          </div>
-          <div class="filter-bar" role="group" aria-label="Filtrer les projets">
-            <button class="filter-btn active" type="button" data-filter="all">Tous</button>
-            <button class="filter-btn" type="button" data-filter="web">Web</button>
-            <button class="filter-btn" type="button" data-filter="app">Application</button>
-            <button class="filter-btn" type="button" data-filter="bts">BTS</button>
-          </div>
-        </div>
-
-        <div class="projects-grid" id="projects-grid">
-          <article class="card project-card" data-category="web bts">
-            <div class="project-top">
-              <span class="project-type">Web · BTS</span>
-              <span class="project-year">2026</span>
-            </div>
-            <h3>Gestion de tickets &amp; support IT</h3>
-            <p>
-              Application web PHP / MySQL permettant le suivi des incidents informatiques avec gestion des rôles (utilisateur, technicien, administrateur).
-            </p>
-            <div class="tag-list">
-              <span class="tag">PHP</span>
-              <span class="tag">MySQL</span>
-              <span class="tag">MVC</span>
-            </div>
-            <div class="project-footer">
-              <button
-                class="btn-link project-detail-btn"
-                type="button"
-                data-title="Gestion de tickets & support IT"
-                data-context="Atelier professionnel de BTS SIO SLAM — Conception d'un outil interne de suivi d'incidents."
-                data-stack="PHP 8, MySQL, HTML5, CSS3, Architecture MVC, PDO"
-                data-skills="Gérer le patrimoine informatique · Répondre aux incidents · Travailler en mode projet"
-                data-summary="Création de la base de données relationnelle (MCD/MLD), mise en place de l'authentification sécurisée (hashage bcrypt, sessions), création/assignation de tickets et tableau de bord statistiques."
-                data-github="https://github.com/"
-              >
-                Voir les détails →
-              </button>
-              <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="ext-link">GitHub ↗</a>
-            </div>
-          </article>
-
-          <article class="card project-card" data-category="app bts">
-            <div class="project-top">
-              <span class="project-type">Application · BTS</span>
-              <span class="project-year">2026</span>
-            </div>
-            <h3>Application de gestion de stock</h3>
-            <p>
-              Logiciel client lourd en C# / Python connecté à une base SQL pour gérer les entrées, sorties, seuils d'alerte et exports PDF.
-            </p>
-            <div class="tag-list">
-              <span class="tag">C# / Python</span>
-              <span class="tag">SQL</span>
-              <span class="tag">POO</span>
-            </div>
-            <div class="project-footer">
-              <button
-                class="btn-link project-detail-btn"
-                type="button"
-                data-title="Application de gestion de stock"
-                data-context="Projet encadré SLAM — Développement orienté objet et accès aux données."
-                data-stack="C# (.NET) ou Python, SQL, Architecture en couches (DAO)"
-                data-skills="Développer la présence en ligne / Mettre à disposition un service · Organiser son développement professionnel"
-                data-summary="Implémentation des classes métier, requêtes préparées pour éviter les injections SQL, gestion des mouvements de stock et génération de rapports."
-                data-github="https://github.com/"
-              >
-                Voir les détails →
-              </button>
-              <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="ext-link">GitHub ↗</a>
-            </div>
-          </article>
-
-          <article class="card project-card" data-category="web">
-            <div class="project-top">
-              <span class="project-type">Web · Personnel</span>
-              <span class="project-year">2025</span>
-            </div>
-            <h3>Portfolio &amp; Vitrine responsive</h3>
-            <p>
-              Site statique optimisé pour GitHub Pages présentant mes réalisations, mon parcours en BTS et ma veille technologique sans dépendance lourde.
-            </p>
-            <div class="tag-list">
-              <span class="tag">HTML5</span>
-              <span class="tag">CSS3</span>
-              <span class="tag">JavaScript</span>
-            </div>
-            <div class="project-footer">
-              <button
-                class="btn-link project-detail-btn"
-                type="button"
-                data-title="Portfolio & Vitrine responsive"
-                data-context="Projet personnel hébergé sur GitHub Pages pour l'épreuve orale du BTS SIO."
-                data-stack="HTML5 sémantique, CSS3 (variables & Grid), Vanilla JS"
-                data-skills="Développer la présence en ligne de l'organisation · Organiser son développement professionnel"
-                data-summary="Conception UI/UX accessible, mode clair/sombre persistant, filtrage dynamique des projets et déploiement continu via GitHub Pages."
-                data-github="https://github.com/"
-              >
-                Voir les détails →
-              </button>
-              <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="ext-link">GitHub ↗</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Stages -->
-    <section class="section" id="stages">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tag">05 · Expériences</span>
-          <h2>Stages en entreprise</h2>
-          <p class="section-lead">
-            Missions réalisées en milieu professionnel durant le BTS SIO.
-          </p>
-        </div>
-
-        <div class="cards-2">
-          <article class="card stage-card">
-            <div class="stage-meta">
-              <span class="stage-badge">Stage 2ème année</span>
-              <span class="muted">Janvier — Février 2027 · 5 semaines</span>
-            </div>
-            <h3>Entreprise d'accueil à compléter</h3>
-            <p class="muted">Développeur stagiaire · Ville</p>
-            <ul class="check-list">
-              <li>Participation au développement de nouvelles fonctionnalités web</li>
-              <li>Correction de bugs et rédaction de tests</li>
-              <li>Collaboration avec l'équipe via Git (pull requests, revues)</li>
-            </ul>
-          </article>
-
-          <article class="card stage-card">
-            <div class="stage-meta">
-              <span class="stage-badge">Stage 1ère année</span>
-              <span class="muted">Mai — Juin 2026 · 5 semaines</span>
-            </div>
-            <h3>Entreprise d'accueil à compléter</h3>
-            <p class="muted">Stagiaire informatique / développement · Ville</p>
-            <ul class="check-list">
-              <li>Découverte de l'environnement technique de l'organisation</li>
-              <li>Création ou refonte d'un module web / outil interne</li>
-              <li>Rédaction de la documentation technique et utilisateur</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Veille technologique -->
-    <section class="section section-alt" id="veille">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tag">06 · Veille technologique</span>
-          <h2>Veille informatique</h2>
-          <p class="section-lead">
-            Thème exemple : <strong>La cybersécurité des applications web (OWASP) &amp; l'assistance IA au développement</strong>.
-          </p>
-        </div>
-
-        <div class="veille-layout">
-          <div class="card veille-method">
-            <h3>Ma méthode &amp; mes outils</h3>
-            <p>
-              Pour rester informé des évolutions technologiques et des bonnes pratiques de sécurité, j'effectue une veille hebdomadaire structurée.
-            </p>
-            <ul class="check-list">
-              <li><strong>Agrégateurs RSS :</strong> Feedly (Developpez.com, Korben, blog ANSSI)</li>
-              <li><strong>Alertes ciblées :</strong> Google Alerts sur OWASP &amp; PHP/JS</li>
-              <li><strong>Communautés :</strong> GitHub Trending, documentation MDN</li>
-            </ul>
-          </div>
-
-          <div class="veille-articles">
-            <article class="card article-card">
-              <span class="article-date">Thématique · Sécurité</span>
-              <h3>OWASP Top 10 et prévention des failles courantes</h3>
-              <p>
-                Analyse des vulnérabilités fréquentes (injections SQL, XSS, contrôles d'accès défaillants) et mise en application dans mes projets PHP/SQL.
-              </p>
-            </article>
-
-            <article class="card article-card">
-              <span class="article-date">Thématique · Développement</span>
-              <h3>Outils d'IA générative et qualité du code</h3>
-              <p>
-                Comment utiliser les assistants de code tout en gardant la maîtrise de l'architecture, des tests unitaires et de la sécurité des données.
-              </p>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact -->
-    <section class="section" id="contact">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tag">07 · Échanger</span>
-          <h2>Me contacter</h2>
-          <p class="section-lead">
-            Disponible pour échanger à propos d'un stage, d'une alternance ou d'un projet.
-          </p>
-        </div>
-
-        <div class="contact-grid">
-          <div class="card contact-info">
-            <h3>Coordonnées</h3>
-            <p>
-              N'hésitez pas à me contacter par e-mail ou via mes profils professionnels.
-            </p>
-
-            <div class="contact-item">
-              <span class="contact-label">E-mail</span>
-              <div class="contact-value-row">
-                <a href="mailto:alexandre.rigaud@exemple.fr" id="email-link">alexandre.rigaud@exemple.fr</a>
-                <button class="btn-chip" id="copy-email-btn" type="button">Copier</button>
-              </div>
-              <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
-            </div>
-
-            <div class="contact-item">
-              <span class="contact-label">Réseaux</span>
-              <div class="social-links">
-                <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub</a>
-                <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">LinkedIn</a>
-              </div>
-            </div>
-          </div>
-
-          <form class="card contact-form" id="contact-form">
-            <h3>Envoyer un message</h3>
-            <div class="form-row">
-              <label for="sender-name">Nom</label>
-              <input id="sender-name" name="name" type="text" placeholder="Votre nom" required />
-            </div>
-            <div class="form-row">
-              <label for="sender-subject">Objet</label>
-              <input id="sender-subject" name="subject" type="text" placeholder="Proposition de stage / Renseignements" required />
-            </div>
-            <div class="form-row">
-              <label for="sender-message">Message</label>
-              <textarea id="sender-message" name="message" rows="4" placeholder="Votre message..." required></textarea>
-            </div>
-            <button type="submit" class="btn btn-primary">Ouvrir dans ma messagerie</button>
-            <p class="form-note">
-              Sur GitHub Pages (site statique), ce formulaire prépare automatiquement un e-mail via votre client mail.
-            </p>
-          </form>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>© <span id="current-year"></span> Alexandre Rigaud — Portfolio BTS SIO SLAM</p>
-      <a href="#top" class="back-to-top">Haut de page ↑</a>
+  <div class="grid">
+    <div class="card">
+      <div class="icn">⌨</div>
+      <h3>Développement logiciel experimentaux</h3>
+      <p>
+        Création de logiciel informatiques experimentaux repondant a une question personnel sur une possiblité
+        de resoudre une problematique dans le domaine de l'informatique et du quotidiens de quelqu'un amener a 
+        souvent utiliser un ordinateur.(Voir projets)
+      </p>
     </div>
-  </footer>
 
-  <!-- Modale détails projet -->
-  <div class="modal-backdrop" id="project-modal" hidden>
-    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-      <div class="modal-header">
-        <h3 id="modal-title">Titre du projet</h3>
-        <button class="icon-btn" id="modal-close" type="button" aria-label="Fermer la fenêtre">✕</button>
-      </div>
-      <div class="modal-body">
-        <p class="modal-label">Contexte</p>
-        <p id="modal-context"></p>
-        <p class="modal-label">Technologies utilisées</p>
-        <p id="modal-stack"></p>
-        <p class="modal-label">Compétences BTS SIO mobilisées</p>
-        <p id="modal-skills"></p>
-        <p class="modal-label">Réalisations</p>
-        <p id="modal-summary"></p>
-      </div>
-      <div class="modal-footer">
-        <a id="modal-github" href="https://github.com/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Voir sur GitHub ↗</a>
-        <button class="btn btn-secondary" id="modal-close-btn" type="button">Fermer</button>
-      </div>
+    <div class="card">
+      <div class="icn">◈</div>
+      <h3>Open Source</h3>
+      <p>
+        Je suis un grand utilisateur et seeder dans le domaine du Open Source, j'aime touché a mon systeme et ne pas etre
+        restreint quant a mes posibilité de personnalisation, de plus j'aime savoir comment fonctionne ce que j'utilise et comprendre les differents principes en profondeur d'ou 
+        mon intérêt pour Linux, les logiciels libres, les environnements
+        personnalisables et les technologies ouvertes (software) mais meme hardware. 
+
+        DMA (Direct Memory Acess)
+        Kernel Linux (Arch)
+        Interface Graphic (Linux)
+        
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="icn">⚡</div>
+      <h3>Expérimentation et description de projet</h3>
+      <p>
+        Durant mes differents projets et mon parcours personel, j'ai etait amener 
+         a concevoir des reseaux, 
+        retrofité des Ordinateurs de gestion de CN (Centre d'usinage industriel), 
+        mais aussi reparer, diagnostiquer le reseau d'un entreprise, creer des Permission admin Personalisé en fonction du status de l'employer pour l'acces au serveur de sauvegarde que je leurs est monté et mis en place au preable (Menuiserie Picon, 19100, Objats)
+      </p>
     </div>
   </div>
 
-  <script src="script.js"></script>
+  <div class="github-box">
+    <div>
+      <h3>Retrouvez-moi sur GitHub</h3>
+      <p>Mes projets et expérimentations informatiques.</p>
+    </div>
+    <a class="btn" href="https://github.com/EvaAyanami"
+       target="_blank" rel="noopener">
+      GitHub ↗
+    </a>
+  </div>
+</section>
+
+<!-- PROFIL -->
+
+<section class="view" id="profil">
+  <span class="tag">À propos</span>
+
+  <h1>Mon <span class="accent">profil</span></h1>
+
+  <p class="lead">
+    Je m'intéresse particulièrement à la conception de logiciels,
+    à l'informatique système et aux technologies qui permettent
+    de construire des solutions concrètes.
+  </p>
+
+  <div class="grid">
+    <div class="card">
+      <div class="icn">💻</div>
+      <h3>Développement</h3>
+      <p>
+        Conception d'applications, programmation système,
+        interfaces graphiques et outils spécialisés par rapport a une contraint.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="icn">🧠</div>
+      <h3>Intelligence artificielle</h3>
+      <p>
+        Expérimentation avec les modèles de langage locaux,
+        les assistants IA et leur intégration dans des projets.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="icn">🖥</div>
+      <h3>Infrastructure</h3>
+      <p>
+        Linux, serveurs personnels, virtualisation,
+        stockage et réseaux informatiques.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- PROJETS -->
+
+<section class="view" id="projets-perso">
+  <span class="tag">Réalisations</span>
+
+  <h1>Mes <span class="accent">projets</span></h1>
+
+  <p class="lead">
+    Des projets personnels développés autour de mes centres d'intérêt :
+    logiciels, programmation, systèmes et technologies.
+  </p>
+
+  <div class="grid">
+
+    <article class="card">
+      <div class="icn">⚡</div>
+      <h3>ElectrARCH</h3>
+      <p>
+        Application de conception électrique résidentielle développée
+        en Rust. Le projet vise à faciliter la création de plans,
+        le dimensionnement des installations et l'organisation
+        des circuits électriques.
+      </p>
+      <div class="tech">
+        <span>Rust</span>
+        <span>Linux</span>
+        <span>macOS</span>
+        <span>Électricité</span>
+      </div>
+      <a class="card-link"
+         href="https://github.com/EvaAyanami/ElectrARCH"
+         target="_blank" rel="noopener">
+        Voir le dépôt GitHub ↗
+      </a>
+    </article>
+
+    <article class="card">
+      <div class="icn">🚗</div>
+      <h3>LeiSkYourEcu</h3>
+      <p>
+        Projet d'éditeur de fichiers ECU destiné à l'analyse
+        et à la modification de dumps moteur, avec sauvegarde
+        des fichiers d'origine et recherche assistée de cartographies.
+
+        Pour permettre de lire la carthographie d'un calculateur (essencillement Bosch) 
+        afin de modifier le comportement Moteur, Reprogrammation ethanol, stage moteur tout 
+        cela en modifiant les données HEXADECIMAL presente sur le calculateur (Cerveau du Vehicule)
+      </p>
+      <div class="tech">
+        <span>Programmation</span>
+        <span>Automobile</span>
+        <span>ECU</span>
+      </div>
+      <span class="card-link">Projet personnel</span>
+    </article>
+
+    <article class="card">
+      <div class="icn">◈</div>
+      <h3>Portfolio ImGui Web</h3>
+      <p>
+        Expérimentation autour de Dear ImGui et du développement
+        d'interfaces graphiques dans un environnement web.
+      </p>
+      <div class="tech">
+        <span>C++</span>
+        <span>Dear ImGui</span>
+        <span>WebAssembly</span>
+      </div>
+      <span class="card-link">Projet personnel</span>
+    </article>
+
+  </div>
+</section>
+
+<!-- INFRASTRUCTURE -->
+
+<section class="view" id="projets-tech">
+  <span class="tag">Environnement technique</span>
+
+  <h1>Infrastructure & <span class="accent">systèmes</span></h1>
+
+  <p class="lead">
+    Expérimentations personnelles autour des systèmes d'exploitation,
+    du stockage, des serveurs et de l'intelligence artificielle.
+  </p>
+
+  <div class="grid">
+
+    <div class="card">
+      <img src="ico/Disk.png" alt="Disk" width="32" height="32">
+      <h3>HardWare</h3>
+      <p>
+        Infrastructure personnelle basée sur des serveurs,achine particuliere (BC250, Carte Mere custom Double ou QuadruProcesseur)
+        des composants informatiques et des environnements Linux, MacOS , Hackintosh.
+      </p>
+      <div class="tech">
+        <span>Linux</span>
+        <span>MacOs</span>
+        <span>CPU</span>
+        <span>GPU</span>
+        <span>AMD EPYC</span>
+        <span>Xeon E3/E5</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="ico/truenas.png" alt="TrueNas" width="32" height="30">
+      <h3>TrueNAS & stockage</h3>
+      <p>
+        Expérimentation autour du stockage réseau notamment la sauvegarde d'utilisateur, de Devis/Facture et document pour entreprise, de la gestion
+        des fichiers et des services personnels nottament JellyFin (Netflix Alternative Open source qui permet la structuration de vos films et series au format video mkv/mp4),mise en place de Calagopus (Logiciel de gestion de serveur Click&Ready pour Jeu video ou Application Web
+        ).
+
+        
+      </p>
+      <div class="tech">
+        <span>TrueNAS</span>
+        <span>NAS</span>
+        <span>Serveur</span>
+        <span>Réseaux</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="ico/claude.png" alt="Claude" width="32" height="30">
+      <h3>IA locale</h3>
+      <p>
+        Tests de modèles de langage exécutés localement,
+        utilisation de ressources GPU, nottament Qwen, DeepSeek et ChatGPT OSS (version openSource ou installation en local sur du materiel adapté)
+      </p>
+      <div class="tech">
+        <span>LLM</span>
+        <span>Qwen 7B</span>
+        <span>Qwen 70B</span>
+        <span>DeepSeek</span>
+        <span>ChatGPT OSS</span>
+        <span>GPU</span>
+        <span>CPU</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="ico/Linux.png" alt="Linux" width="36" height="36">
+      <h3>Environnements Linux</h3>
+      <p>
+        Personnalisation de distributions Linux nottament Zorin,Debian mais surtout ArchLinux par l'intermediaire de CachyOS mais aussi leurs potentiels environnements
+        de bureau, lesquelles j'ai deja utiliser ou modifier telle que Gnome, KDE ou meme Hyprland. Je suis donc plutot adroit sur l'utilisation des commandes
+         Linux du cmd eyant etait constament confronté a l'utilisation de celle-ci.
+      </p>
+      <div class="tech">
+        <span>Arch Linux</span>
+        <span>CachyOS</span>
+        <span>Hyprland</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- COMPETENCES -->
+
+<section class="view" id="competences">
+  <span class="tag">Technologies</span>
+
+  <h1>Mes <span class="accent">compétences</span></h1>
+
+  <p class="lead">
+    Langages, environnements et outils que j'utilise ou explore
+    dans mes projets personnels.
+  </p>
+
+  <div class="skills">
+
+    <div class="skill">
+      <h3>Programmation</h3>
+      <p>Rust<br>C++<br>Java<br>Python</p>
+    </div>
+
+    <div class="skill">
+      <h3>Développement web</h3>
+      <p>HTML<br>CSS<br>JavaScript</p>
+    </div>
+
+    <div class="skill">
+      <h3>Systèmes</h3>
+      <p>Linux<br>Arch Linux<br>macOS<br>Windows</p>
+    </div>
+
+    <div class="skill">
+      <h3>Infrastructure</h3>
+      <p>TrueNAS<br>Serveurs<br>Réseaux<br>Stockage</p>
+    </div>
+
+    <div class="skill">
+      <h3>Graphisme logiciel</h3>
+      <p>Dear ImGui<br>OpenGL<br>Interfaces graphiques</p>
+    </div>
+
+    <div class="skill">
+      <h3>Technologies</h3>
+      <p>Intelligence artificielle<br>LLM locaux<br>Électronique</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- PARCOURS -->
+
+<section class="view" id="parcours">
+  <span class="tag">Formation</span>
+
+  <h1>Mon <span class="accent">parcours</span></h1>
+
+  <p class="lead">
+    Un parcours technique orienté vers les technologies,
+    l'ingénierie et l'informatique.
+  </p>
+
+  <div class="timeline">
+
+    <div class="tl-item">
+      <span class="date">Formation initiale</span>
+      <h3>Baccalauréat STI2D</h3>
+      <p>
+        Lycée Georges Cabanis.
+        Formation technologique avec une approche orientée
+        systèmes, innovation et ingénierie.
+      </p>
+    </div>
+
+    <div class="tl-item">
+      <span class="date">Études supérieures</span>
+      <h3>BTS SIO</h3>
+      <p>
+        BTS designer a la gestion et administration des systemes de Reseaux et de Serveur. 
+        
+      </p>
+    </div>
+
+    <div class="tl-item">
+      <span class="date">Projets personnels</span>
+      <h3>Développement informatique</h3>
+      <p>
+        Développement de logiciels personnels, expérimentation
+        avec les systèmes Linux, les langages de programmation
+        et l'intelligence artificielle.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="view" id="contact">
+  <span class="tag">Me retrouver</span>
+
+  <h1>Entrons en <span class="accent">contact</span></h1>
+
+  <p class="lead">
+    Pour découvrir mes projets, consulter mon code source
+    ou échanger autour du développement et des technologies.
+  </p>
+
+  <div class="grid">
+
+    <div class="card">
+      <img src="ico/github.png" alt="Github" width="36" height="36">
+      <h3>GitHub</h3>
+      <p>
+        Retrouvez mes projets open source et mes expérimentations.
+      </p>
+      <a class="card-link"
+         href="https://github.com/EvaAyanami"
+         target="_blank" rel="noopener">
+        github.com/EvaAyanami ↗
+      </a>
+    </div>
+
+
+
+
+    <div class="card">
+      <img src="ico/mail.png" alt="Github" width="34" height="34">
+      <h3>Mail</h3>
+      <p>
+        Mon Mail,ci-joint pour me contactez de maniere simple.
+      </p>
+      <a href="mailto:alexandre.rigaudg@gmail.com"
+      target="_blank" rel="noopener">
+      Me contacter ↗
+    </a>
+    </div>
+
+
+    <div class="card">
+      <img src="ico/fluxer.png" alt="Fluxer" width="32" height="32">
+      <h3>Fluxer</h3>
+      <p>
+        Discuter des projets open source 
+        et/ou expérimentations.
+      </p>
+      <a class="card-link"
+         href="https://fluxer.gg/GijFgIFc"
+         target="_blank" rel="noopener">
+        Rejoindre mon Fluxer de Projet ↗
+      </a>
+    </div>
+
+  </div>
+
+  <div class="section-footer">
+    Alexandre Rigaud — Portfolio personnel — 2026
+  </div>
+</section>
+
+</main>
+
+<script>
+const views = document.querySelectorAll('.view');
+const navItems = document.querySelectorAll('.nav-item[data-view]');
+const subItems = document.querySelectorAll('.sub-item');
+const submenu = document.getElementById('submenu');
+const btnProjets = document.getElementById('btnProjets');
+
+function show(id) {
+  const target = document.getElementById(id);
+  if (!target) return;
+
+  views.forEach(view => {
+    view.classList.toggle('visible', view.id === id);
+  });
+
+  navItems.forEach(button => {
+    button.classList.toggle('active', button.dataset.view === id);
+  });
+
+  subItems.forEach(button => {
+    button.classList.toggle('active', button.dataset.view === id);
+  });
+
+  if (id.startsWith('projets-')) {
+    submenu.classList.add('open');
+    btnProjets.classList.add('expanded');
+    btnProjets.setAttribute('aria-expanded', 'true');
+  }
+
+  if (window.innerWidth <= 760) {
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+}
+
+// Navigation principale
+navItems.forEach(button => {
+  button.addEventListener('click', () => {
+    show(button.dataset.view);
+  });
+});
+
+// Sous-menu
+subItems.forEach(button => {
+  button.addEventListener('click', () => {
+    show(button.dataset.view);
+  });
+});
+
+// Ouverture / fermeture indépendante du menu Projets
+btnProjets.addEventListener('click', () => {
+  const isOpen = submenu.classList.toggle('open');
+
+  btnProjets.classList.toggle('expanded', isOpen);
+  btnProjets.setAttribute('aria-expanded', String(isOpen));
+
+  // Affiche la page projets au premier clic
+  if (isOpen) {
+    show('projets-perso');
+  }
+});
+</script>
+
 </body>
 </html>
