@@ -269,6 +269,49 @@ h1 {
 
 .link:hover {color:var(--rouge)}
 
+/* MOTS-CLÉS CLIQUABLES ET INDEX DES TERMES (page Projets personnels) */
+
+.specs a {
+  color:inherit;
+  text-decoration:underline dotted;
+  text-underline-offset:4px;
+}
+
+.specs a:hover {color:var(--rouge)}
+
+.glossary {
+  margin-top:32px;
+  border-bottom:1px solid var(--trait);
+}
+
+.term {
+  display:grid;
+  grid-template-columns:240px minmax(0,1fr);
+  gap:40px;
+  padding:20px 12px;
+  margin:0 -12px;
+  border-top:1px solid var(--trait);
+  border-radius:8px;
+  scroll-margin-top:24px;
+  transition:background-color .3s;
+}
+
+.term:target {background:var(--rouge-fond)}
+
+.term dt {font-weight:500}
+
+.term dd p {max-width:620px; color:var(--texte-2)}
+
+.term-meta,
+.term-links {margin-top:8px; font-size:14px}
+
+.term-meta a {color:var(--texte-2)}
+.term-meta a:hover {color:var(--rouge)}
+
+.term-links {display:flex; flex-wrap:wrap; gap:4px 20px}
+
+article.row {scroll-margin-top:24px}
+
 /* VEILLE */
 
 .topic {margin-top:72px}
@@ -438,6 +481,7 @@ h1 {
   .topic {margin-top:56px}
   .row,.row.compact,.topic .row {grid-template-columns:minmax(0,1fr); gap:12px; padding:24px 0}
   .row .specs {grid-column:1}
+  .term {grid-template-columns:minmax(0,1fr); gap:8px}
   .theme-btn {right:16px; bottom:16px}
 }
 
