@@ -21,3 +21,5 @@ Site statique publié sur GitHub Pages : https://evaayanami.github.io/Portfolio/
 Le menu est répété dans chaque page : pour ajouter ou renommer une page, le modifier dans tous les fichiers HTML.
 
 Chaque push sur `main` republie le site.
+
+Après une modification de `css/style.css` ou des fichiers `js/`, augmenter le numéro `?v=` de leurs liens dans toutes les pages HTML, pour que les navigateurs rechargent la nouvelle version.
