@@ -185,48 +185,26 @@ h1 {
 .btn:hover {background:var(--texte-2)}
 .hero-btn {margin-top:28px}
 
-.dump {
-  padding:24px;
-  background:var(--surface);
-  border:1px solid var(--trait);
-  border-radius:12px;
-}
-
-.dump table {
+.cv-mini {
+  justify-self:center;
+  display:block;
   width:100%;
-  border-collapse:collapse;
-  font-family:var(--mono);
-  font-size:13px;
-  line-height:28px;
-  white-space:nowrap;
+  max-width:300px;
+  text-decoration:none;
 }
 
-.dump th {
-  font-weight:400;
-  text-align:left;
-  color:var(--texte-3);
+.cv-mini img {
+  display:block;
+  width:100%;
+  height:auto;
+  border:1px solid var(--trait);
+  border-radius:8px;
+  box-shadow:0 12px 32px #12203f26;
+  transition:transform .15s;
 }
 
-.dump td {
-  text-align:center;
-  color:var(--texte-2);
-}
+.cv-mini:hover img {transform:translateY(-4px)}
 
-.dump .mod {
-  background:var(--rouge-fond);
-  color:var(--rouge);
-  font-weight:500;
-}
-
-.dump figcaption {
-  margin-top:20px;
-  padding-top:16px;
-  border-top:1px solid var(--trait);
-  font-size:14px;
-  color:var(--texte-2);
-}
-
-.dump .link {display:inline-block}
 
 /* FICHES : une ligne par sujet */
 
@@ -421,7 +399,7 @@ h1 {
 @media(max-width:1240px) {
   main {padding:56px 40px 96px}
   .hero {grid-template-columns:minmax(0,1fr); gap:40px}
-  .dump {max-width:640px}
+  .cv-mini {justify-self:start; max-width:240px}
   .row {grid-template-columns:200px minmax(0,1fr); gap:16px 32px}
   .row .specs {grid-column:2}
   .specs {display:flex; flex-wrap:wrap; gap:0 20px}
@@ -463,9 +441,6 @@ h1 {
   .hero h1 {font-size:40px}
   .lead {font-size:17px}
 
-  .dump {padding:16px}
-  .dump table {font-size:12px}
-  .dump td:nth-child(n+8) {display:none}
 
   .rows {margin-top:40px}
   .topic {margin-top:56px}
