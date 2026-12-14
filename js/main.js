@@ -33,40 +33,12 @@ themeBtn.addEventListener('click', () => {
   try { localStorage.setItem('theme', theme); } catch (e) {}
 });
 
-// CV : affiche les boutons si le PDF est en ligne
+// CV de la page Profil : sans lecteur PDF intégré (la plupart des mobiles Android),
+// on cache le cadre et on propose d'ouvrir le fichier
 
-document.querySelectorAll('[data-pdf]').forEach(async doc => {
-  try {
-    const response = await fetch(doc.dataset.pdf, {method:'HEAD'});
-    if (!response.ok) return;
-    doc.querySelector('.doc-actions').hidden = false;
-    doc.querySelector('.doc-wait').hidden = true;
-  } catch (e) {}
-});
+const cvFrame = document.getElementById('cvFrame');
 
-// CV affiché dans la page Profil (le PDF n'est chargé qu'à l'ouverture)
-
-const cvBtn = document.getElementById('cvBtn');
-
-if (cvBtn) {
-  const viewer = document.getElementById('cvViewer');
-  const frame = viewer.querySelector('iframe');
-
-  const toggleCv = open => {
-    if (open && !frame.src) frame.src = frame.dataset.src;
-    viewer.hidden = !open;
-    cvBtn.setAttribute('aria-expanded', String(open));
-    cvBtn.textContent = open ? 'Masquer le CV' : 'Afficher le CV';
-    if (open) viewer.scrollIntoView();
-  };
-
-  // Sans lecteur PDF intégré (la plupart des mobiles Android), le bouton ouvre le fichier
-  const canEmbed = navigator.pdfViewerEnabled !== false;
-
-  cvBtn.addEventListener('click', () => {
-    if (canEmbed) toggleCv(viewer.hidden);
-    else location.href = 'docs/cv.pdf';
-  });
-
-  if (canEmbed && location.hash === '#cv') toggleCv(true);
+if (cvFrame && navigator.pdfViewerEnabled === false) {
+  cvFrame.hidden = true;
+  document.getElementById('cvOpen').hidden = false;
 }
