@@ -8,10 +8,8 @@ Site statique publié sur GitHub Pages : https://evaayanami.github.io/Portfolio/
 | `profil.html` | Profil et CV |
 | `projets-personnels.html` | Projets personnels |
 | `projets-bts.html` | Projets BTS SIO internes |
-| `infrastructure.html` | Infrastructure et systèmes |
-| `competences.html` | Compétences |
+| `competences.html` | Compétences : serveurs, stockage, IA locale, Linux |
 | `veille.html` | Veille technologique |
-| `parcours.html` | Parcours |
 | `contact.html` | Contact |
 | `css/style.css` | Styles communs à toutes les pages |
 | `js/theme.js`, `js/main.js` | Mode sombre, menu, encarts PDF |
