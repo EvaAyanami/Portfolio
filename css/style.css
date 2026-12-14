@@ -300,6 +300,14 @@ h1 {
   color:var(--texte-2);
 }
 
+.source .theme {
+  display:block;
+  margin-bottom:4px;
+  font-size:13px;
+  font-weight:500;
+  color:var(--rouge);
+}
+
 .source time {
   display:block;
   font-family:var(--mono);
