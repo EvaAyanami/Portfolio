@@ -168,6 +168,12 @@ h1 {
   line-height:1.06;
 }
 
+.hero-role {
+  margin-top:12px;
+  font-size:20px;
+  color:var(--texte-2);
+}
+
 .btn {
   display:inline-flex;
   align-items:center;
@@ -199,11 +205,12 @@ h1 {
   height:auto;
   border:1px solid var(--trait);
   border-radius:8px;
-  box-shadow:0 12px 32px #12203f26;
-  transition:transform .15s;
+  box-shadow:0 4px 16px #12203f14;
+  transition:border-color .15s;
 }
 
-.cv-mini:hover img {transform:translateY(-4px)}
+:root[data-theme="dark"] .cv-mini img {box-shadow:none}
+.cv-mini:hover img {border-color:var(--texte-3)}
 
 
 /* FICHES : une ligne par sujet */
