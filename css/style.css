@@ -280,35 +280,33 @@ h1 {
 .specs a:hover {color:var(--rouge)}
 
 .glossary {
-  margin-top:32px;
-  border-bottom:1px solid var(--trait);
+  margin-top:96px;
+  font-size:13px;
+  line-height:1.5;
+  color:var(--texte-3);
 }
 
-.term {
+.glossary h2 {
+  margin-bottom:16px;
+  font-size:13px;
+  font-weight:500;
+  color:var(--texte-2);
+}
+
+.glossary dl {
   display:grid;
-  grid-template-columns:240px minmax(0,1fr);
-  gap:40px;
-  padding:20px 12px;
-  margin:0 -12px;
-  border-top:1px solid var(--trait);
-  border-radius:8px;
-  scroll-margin-top:24px;
-  transition:background-color .3s;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px 40px;
+  max-width:980px;
 }
 
-.term:target {background:var(--rouge-fond)}
-
-.term dt {font-weight:500}
-
-.term dd p {max-width:620px; color:var(--texte-2)}
-
-.term-meta,
-.term-links {margin-top:8px; font-size:14px}
-
-.term-meta a {color:var(--texte-2)}
-.term-meta a:hover {color:var(--rouge)}
-
-.term-links {display:flex; flex-wrap:wrap; gap:4px 20px}
+.glossary div {scroll-margin-top:24px}
+.glossary dt {display:inline; font-weight:500; color:var(--texte-2)}
+.glossary dt::after {content:" : "}
+.glossary dd {display:inline}
+.glossary a {color:inherit; text-underline-offset:3px}
+.glossary a:hover {color:var(--rouge)}
+.glossary div:target dt {color:var(--rouge)}
 
 article.row {scroll-margin-top:24px}
 
@@ -481,7 +479,7 @@ article.row {scroll-margin-top:24px}
   .topic {margin-top:56px}
   .row,.row.compact,.topic .row {grid-template-columns:minmax(0,1fr); gap:12px; padding:24px 0}
   .row .specs {grid-column:1}
-  .term {grid-template-columns:minmax(0,1fr); gap:8px}
+  .glossary dl {grid-template-columns:minmax(0,1fr)}
   .theme-btn {right:16px; bottom:16px}
 }
 
