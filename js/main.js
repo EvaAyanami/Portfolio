@@ -33,7 +33,7 @@ themeBtn.addEventListener('click', () => {
   try { localStorage.setItem('theme', theme); } catch (e) {}
 });
 
-// CV et lettre : affiche les boutons si le PDF est en ligne
+// CV : affiche les boutons si le PDF est en ligne
 
 document.querySelectorAll('[data-pdf]').forEach(async doc => {
   try {
