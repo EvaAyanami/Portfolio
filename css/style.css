@@ -347,6 +347,23 @@ h1 {
   .cv-page .pdf-viewer iframe {height:100%}
 }
 
+/* Grand écran : texte et liens à gauche, CV sur toute la hauteur à droite */
+
+@media(min-width:1100px) {
+  .cv-page main {padding-top:32px; padding-bottom:32px}
+  .cv-page .page {
+    display:grid;
+    grid-template-columns:minmax(220px,300px) minmax(0,1fr);
+    grid-template-rows:auto auto minmax(0,1fr);
+    column-gap:48px;
+    max-width:none;
+  }
+  .cv-page h1 {grid-column:1; grid-row:1; padding-top:16px}
+  .cv-page .lead {grid-column:1; grid-row:2; font-size:16px}
+  .cv-page .cv-actions {grid-column:1; grid-row:3; align-self:start; flex-direction:column; gap:14px; margin-top:28px}
+  .cv-page .pdf-viewer {grid-column:2; grid-row:1 / 4; margin-top:0}
+}
+
 /* BOUTON DE THÈME */
 
 .theme-btn {
